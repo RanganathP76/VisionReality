@@ -1,43 +1,36 @@
-import "./footer.css";
+import { Link } from "react-router-dom";
+import { COMPANY } from "../data/company";
+import { ERPS } from "../data/erps";
 
 export default function Footer() {
   return (
-    <footer className="vr-footer">
-      <div className="container foot">
-        <div className="col brand">
-          <h4>
-            Vision<span className="gold">Reality</span>
-          </h4>
-          <p className="muted">Intelligent Web, Software & Growth.</p>
+    <footer className="footer">
+      <div className="wrap foot-grid">
+        <div>
+          <p className="logo">Vision <span>Reality</span></p>
+          <p>IT products and services from {COMPANY.city}, {COMPANY.state}.</p>
         </div>
-
-        <div className="col">
-          <h5>Contact</h5>
-          <p className="muted">visionreality4uofficial@gmail.com</p>
-          <p className="muted">+91 74833 88536</p>
-
-          {/* Social Icons */}
-          <div className="social-icons" style={{ marginTop: "8px", display: "flex", gap: "12px" }}>
-            <a href="https://www.instagram.com/vision_reality_4_u/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.linkedin.com/company/108477525/admin/dashboard/" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-linkedin"></i>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61579933083269" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-facebook"></i>
-            </a>
-            <a href="https://upwork.com" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-upwork"></i>
-            </a>
-          </div>
+        <div>
+          <h3>ERP software</h3>
+          {ERPS.map((e) => <Link key={e.slug} to={`/${e.slug}`}>{e.name}</Link>)}
+        </div>
+        <div>
+          <h3>Company</h3>
+          <Link to="/services">Services</Link>
+          <Link to="/portfolio">Our Work</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+        </div>
+        <div>
+          <h3>Reach us</h3>
+          {COMPANY.email && <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>}
+          <a href={`tel:${COMPANY.phoneLink}`}>{COMPANY.phone}</a>
+          <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
         </div>
       </div>
-
-      <div className="container tiny">
-        © {new Date().getFullYear()} VisionReality. All rights reserved.
-      </div>
+      <p className="wrap copy">© 2026 Vision Reality. All rights reserved.</p>
     </footer>
   );
 }
-

@@ -1,14 +1,10 @@
-function FloatingWhatsApp() {
+import { MessageCircle } from "lucide-react";
+import { COMPANY } from "../data/company";
+
+export default function FloatingWhatsApp() {
   return (
-    <a
-      href="https://wa.me/917483388536" // replace with your WhatsApp number
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 bg-green-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-600 transition z-50 flex items-center gap-2"
-    >
-      <span className="text-lg">💬</span> Chat
+    <a className="whatsapp" href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <MessageCircle size={20} /> <span>Chat</span>
     </a>
   );
 }
-
-export default FloatingWhatsApp;
