@@ -34,7 +34,7 @@ function Portfolio() {
         "Built a comprehensive admin dashboard for booking & service management.",
         "Deployed on scalable architecture to handle regional traffic spikes."
       ],
-      link: "https://kalkimotors.vercel.app"
+      link: "https://kalki-motors.vercel.app/"
     },
     {
       title: "VisionReality Core App",

@@ -3,6 +3,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { SERVICE_PAGES } from "../data/services";
 
 function Services() {
   const digitalEcosystemSteps = [
@@ -120,6 +121,16 @@ function Services() {
             Digitalize My Business
           </Link>
         </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6 mb-16">
+          {SERVICE_PAGES.map((s) => (
+            <Link key={s.slug} to={`/services/${s.slug}`} className="p-6 bg-white rounded-2xl border border-[#b8860b]/30 shadow-md hover:shadow-xl transition-all">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">{s.name}</h3>
+              <p className="text-sm text-gray-600 mb-4">{s.summary}</p>
+              <span className="font-semibold text-[#b8860b]">See everything included →</span>
+            </Link>
+          ))}
+        </div>
 
         {/* Single Options Header */}
         <div className="text-center mb-10">

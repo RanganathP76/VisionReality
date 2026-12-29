@@ -7,6 +7,7 @@ export default function Header() {
 
   const navLinks = [
     { to: "/", label: "Home" },
+    { to: "/products", label: "Products" },
     { to: "/services", label: "Services" },
     { to: "/portfolio", label: "Portfolio" },
     { to: "/about", label: "About" },

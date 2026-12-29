@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
+import ProductSections from "../components/ProductSections";
 
 export default function Home() {
   const mainService = {
@@ -61,6 +62,8 @@ export default function Home() {
           </div> 
         </motion.div>
       </section>
+
+      <ProductSections />
 
       {/* Proven Results Section */}
       <section className="py-16 px-8 bg-gray-900 text-white text-center">

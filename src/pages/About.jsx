@@ -65,6 +65,12 @@ function About() {
           </motion.p>
         </motion.div>
 
+        <div className="max-w-3xl mx-auto mb-16 p-10 rounded-3xl bg-[#fdfaf6] border border-gray-100 shadow-lg text-center">
+          <h3 className="text-2xl font-bold text-gray-900">Ranganath P</h3>
+          <p className="text-[#b8860b] font-semibold mb-4">Founder, Vision Reality</p>
+          <p className="text-gray-600">Ranganath P started Vision Reality in 2025 in Bengaluru to build software products and give businesses one dependable technology team.</p>
+        </div>
+
         {/* Mission & Vision */}
         <motion.div
           className="grid md:grid-cols-2 gap-10 mb-24"

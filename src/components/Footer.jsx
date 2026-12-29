@@ -1,4 +1,8 @@
 import "./footer.css";
+import { Link } from "react-router-dom";
+import { ERPS } from "../data/erps";
+import { B2C } from "../data/b2c";
+import { SERVICE_PAGES } from "../data/services";
 
 export default function Footer() {
   return (
@@ -21,7 +25,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/vision_reality_4_u/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">
               <i className="fab fa-instagram"></i>
             </a>
-            <a href="https://www.linkedin.com/company/108477525/admin/dashboard/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/company/108477525/" target="_blank" rel="noopener noreferrer">
               <i className="fab fa-linkedin"></i>
             </a>
             <a href="https://www.facebook.com/profile.php?id=61579933083269" target="_blank" rel="noopener noreferrer">
@@ -33,6 +37,13 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <nav className="container flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600 pb-8">
+        <Link to="/products">Products</Link>
+        {ERPS.map((e) => <Link key={e.slug} to={`/${e.slug}`}>{e.short}</Link>)}
+        {B2C.map((p) => <Link key={p.slug} to={`/products/${p.slug}`}>{p.name}</Link>)}
+        {SERVICE_PAGES.map((x) => <Link key={x.slug} to={`/services/${x.slug}`}>{x.name}</Link>)}
+      </nav>
 
       <div className="container tiny">
         © {new Date().getFullYear()} VisionReality. All rights reserved.

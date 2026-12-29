@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 
@@ -9,6 +9,12 @@ export default function Contact() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [interest, setInterest] = useState("Digitalized Business (Complete Management)");
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("interest");
+    if (wanted) setInterest(wanted);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -77,7 +83,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Email Us</h4>
-                    <a href="mailto:visionreality4uofficial@gmail.com" className="text-lg font-medium hover:text-[#b8860b] transition-colors">
+                    <a href="mailto:visionreality4uofficial@gmail.com" className="break-all text-lg font-medium hover:text-[#b8860b] transition-colors">
                       visionreality4uofficial@gmail.com
                     </a>
                   </div>
@@ -180,9 +186,20 @@ export default function Contact() {
                 <div className="relative">
                   <select 
                     name="service" 
-                    defaultValue="Digitalized Business (Complete Management)"
+                    value={interest}
+                    onChange={(e) => setInterest(e.target.value)}
                     className="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#b8860b]/50 focus:border-[#b8860b] transition-all appearance-none cursor-pointer"
                   >
+                    <optgroup label="Products and Services">
+                      <option value="School ERP">School ERP</option>
+                      <option value="College ERP">College ERP</option>
+                      <option value="Hospital ERP">Hospital ERP</option>
+                      <option value="Nutri-Uta">Nutri-Uta</option>
+                      <option value="Surprise4U">Surprise4U</option>
+                      <option value="ATS Resume Intelligence">ATS Resume Intelligence</option>
+                      <option value="Custom Software Development">Custom Software Development</option>
+                      <option value="Website Development">Website Development</option>
+                    </optgroup>
                     <optgroup label="The Complete Package">
                       <option value="Digitalized Business (Complete Management)">Digitalized Business (Complete Management)</option>
                     </optgroup>

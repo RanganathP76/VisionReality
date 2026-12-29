@@ -1,0 +1,40 @@
+import site from "./site.json";
+
+export const B2C = [
+  {
+    slug: "nutri-uta",
+    name: "Nutri-Uta",
+    url: site.nutriUtaUrl,
+    h1: "Nutri-Uta: daily Indian meal planner with nutrition",
+    title: "Nutri-Uta: Indian Meal Planner & Nutrition Gap App | Vision Reality",
+    description: "Nutri-Uta suggests daily Indian meals with portions made for you and shows the nutrition of every plate before you eat.",
+    keywords: ["Nutri-Uta", "Indian meal planner", "nutrition gap", "diet meal suggestions", "balanced diet app India"],
+    summary: "Daily Indian meals with portions made for you. See the nutrition of every plate before you eat.",
+    features: ["Breakfast, lunch and dinner suggestions", "Portions suited to you", "Nutrition shown for every plate", "Meal calendar and planner", "Cuisine and food style choices", "Separate setup for gym goals", "Sign in with Google"],
+    note: "Nutrition numbers are estimates, not medical advice.",
+  },
+  {
+    slug: "surprise4u",
+    name: "Surprise4U",
+    url: site.surprise4uUrl,
+    h1: "Surprise4U: online birthday surprise you can share",
+    title: "Surprise4U: Create an Online Birthday Surprise Gift | Vision Reality",
+    description: "Create a digital birthday surprise with scratch card, cake cutting, photos, music and a letter, then share the link with someone special.",
+    keywords: ["Surprise4U", "online birthday surprise", "digital birthday gift", "birthday wish link", "personalised birthday gift online"],
+    summary: "A personalised, interactive birthday surprise that you create online and share as a link.",
+    features: ["Scratch card and age reveal", "Cake cutting with confetti", "Developing photo memory card", "Background music", "Typewriter-style letter", "Share with one link"],
+    note: "",
+  },
+  {
+    slug: "ats-resume-intelligence",
+    name: "ATS Resume Intelligence",
+    url: site.atsResumeUrl,
+    h1: "ATS Resume Intelligence: ATS resume checker",
+    title: "ATS Resume Checker & Resume Score | ATS Resume Intelligence",
+    description: "Upload your resume and a job description. Get a scored report that shows what to fix, line by line.",
+    keywords: ["ATS resume checker", "resume score", "ATS friendly resume", "resume job description match", "ATS Resume Intelligence"],
+    summary: "Upload your resume and the job you want, and get a scored report showing what to fix.",
+    features: ["Eight scores, from ATS readability to recruiter readiness", "Each job requirement marked met, partly met or missing", "Weak sentences quoted with a better version", "Prioritised fix list and action plan", "Improved resume in PDF and Word", "Human-assisted career service"],
+    note: "Scores are our own assessment. They are not an employer's ATS score and do not predict hiring decisions.",
+  },
+];
