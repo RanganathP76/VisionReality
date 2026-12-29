@@ -68,7 +68,7 @@ export default function Contact() {
           
           {/* Left Side - Contact Info */}
           <motion.div
-            className="flex-1 lg:py-8"
+            className="flex-1 min-w-0 lg:py-8"
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -81,7 +81,7 @@ export default function Contact() {
                   <div className="w-12 h-12 bg-[#fdfaf6] rounded-xl flex items-center justify-center mr-5 flex-shrink-0">
                     <Mail className="w-6 h-6 text-[#b8860b]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Email Us</h4>
                     <a href="mailto:visionreality4uofficial@gmail.com" className="break-all text-lg font-medium hover:text-[#b8860b] transition-colors">
                       visionreality4uofficial@gmail.com
