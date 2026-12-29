@@ -7,7 +7,9 @@ export const ERPS = [
     h1: "School ERP & School Management System in Bangalore, Karnataka",
     title: "School ERP Software & School Management System, Bangalore | Vision Reality",
     description: "Vision Reality School ERP: cloud school management system with student app, parent access, teacher portal, fees and online payment. Demo in Bangalore and Karnataka.",
-    keywords: ["school ERP", "school management system", "school management software", "school ERP software Bangalore", "school ERP Karnataka", "school fee management software", "school app for parents and students", "Vision Reality School ERP"],
+    how: [["Free demo", "We understand how your school works today and show you the system."], ["Choose modules", "You pick what you need now. More can be added later."], ["Setup and data", "We create your cloud account, configure it and help bring in your existing records."], ["Training", "Your staff learn the screens they will use every day."], ["Go live and support", "You start using it, and our team hosts, updates and supports it."]],
+    about: [["What our school management system does", "Vision Reality School ERP is school management software that brings your school administration system into one place. Some schools call it school software, a campus management system or a school app. It covers admissions, the student information system, attendance management, school fee management, exams and report cards, timetable, transport and parent communication."], ["For schools in Bangalore and Karnataka", "We are based in Bengaluru and offer this cloud based school ERP to private schools, pre-schools, high schools and PU colleges in Bangalore and across Karnataka. Office staff work on a computer, while teachers, students and parents can use their phones."]],
+    keywords: ["school ERP", "school management system", "school management software", "school ERP software Bangalore", "school ERP Karnataka", "school fee management software", "school app for parents and students", "Vision Reality School ERP", "school software", "school systems", "school administration system", "school administration software", "school app", "school mobile app", "parent teacher communication app", "student management system", "student information system", "school fee management system", "online school fee payment", "school attendance management system", "school exam management software", "report card software", "school timetable software", "school transport management", "school library management software", "cloud based school management system", "online school management system", "school ERP system", "best school ERP software", "school ERP software in Bangalore", "school management software in Bangalore", "school software company Bangalore", "school management system Karnataka", "CBSE school ERP", "ICSE school management software", "state board school software Karnataka", "preschool management software", "campus management system"],
     summary: "One cloud system for management, office, teachers, students and parents. We host it and manage it for you.",
     roles: [
       ["Management and principal", "Live view of admissions, fee collection, attendance and staff."],
@@ -30,6 +32,9 @@ export const ERPS = [
       ["Security and reports", ["Role-based logins", "Dashboards", "Downloadable reports", "Data backup", "Cloud hosting"]],
     ],
     faqs: [
+      ["Is this also a school administration system and school app?", "Yes. The office uses it for administration, while teachers, students and parents use it for attendance, homework, fees and notices."],
+      ["Can it follow our board and report card format?", "Tell us your board, such as CBSE, ICSE or Karnataka State Board, and your report card format, and we will confirm the setup during the demo."],
+      ["How much does a school ERP cost?", "It depends on student strength and the modules you choose. Contact us for a quote."],
       ["What is a school ERP or school management system?", "They mean the same thing: software that runs a school's daily work, including admissions, attendance, fees, exams and communication, in one place."],
       ["Do we need our own server?", "No. The ERP is cloud hosted and the Vision Reality team manages it. Staff need a device with internet."],
       ["Can parents pay school fees online?", "Yes. Online payment is integrated with fee management."],
@@ -44,7 +49,9 @@ export const ERPS = [
     h1: "College ERP & College Management System in Bangalore, Karnataka",
     title: "College ERP Software & College Management System, Bangalore | Vision Reality",
     description: "Vision Reality College ERP: cloud college management system for admissions, attendance, exams, fees, faculty portal and student app. Demo in Bangalore and Karnataka.",
-    keywords: ["college ERP", "college management system", "college management software", "college ERP software Bangalore", "college ERP Karnataka", "PU college management software", "university management system", "Vision Reality College ERP"],
+    how: [["Free demo", "We understand how your college works today and show you the system."], ["Choose modules", "You pick what you need now. More can be added later."], ["Setup and data", "We create your cloud account, configure it and help bring in your existing records."], ["Training", "Your staff learn the screens they will use every day."], ["Go live and support", "You start using it, and our team hosts, updates and supports it."]],
+    about: [["What our college management system does", "Vision Reality College ERP is college management software that works as your campus management system and student information system. It covers online admissions, attendance, internal assessment, examinations and results, fee collection, faculty management, library and hostel."], ["For colleges in Bangalore and Karnataka", "We offer this cloud based college ERP to degree colleges, PU colleges and professional institutes in Bangalore and across Karnataka."]],
+    keywords: ["college ERP", "college management system", "college management software", "college ERP software Bangalore", "college ERP Karnataka", "PU college management software", "university management system", "Vision Reality College ERP", "college software", "college systems", "college administration system", "college administration software", "college app", "campus management system", "campus management software", "student information system", "student management system", "college admission management system", "college fee management software", "college attendance management system", "examination management system", "result management system", "faculty management system", "degree college management software", "engineering college ERP", "institute management software", "cloud based college ERP", "online college management system", "college ERP system", "best college ERP software", "college ERP software in Bangalore", "college management system Karnataka"],
     summary: "Admissions to results in one cloud system, for management, faculty and students.",
     roles: [
       ["Management and principal", "Dashboards for admissions, fees, attendance and results."],
@@ -65,6 +72,8 @@ export const ERPS = [
       ["Communication and reports", ["Notices", "App notifications", "SMS, email and WhatsApp messages", "Role-based logins", "Dashboards and reports", "Cloud hosting and backup"]],
     ],
     faqs: [
+      ["Is it suitable for degree and PU colleges?", "Yes. Tell us your courses and exam pattern and we will set up the modules to match."],
+      ["How much does a college ERP cost?", "It depends on student strength and the modules you choose. Contact us for a quote."],
       ["What is a college ERP or college management system?", "Software that manages admissions, academics, attendance, exams and fees for a college in one system."],
       ["Is it cloud based?", "Yes. It is cloud hosted and managed by the Vision Reality team."],
       ["Can it be customised for our college?", "Yes. Tell us your process and we will set up and adapt the modules."],
@@ -78,7 +87,9 @@ export const ERPS = [
     h1: "Hospital ERP & Hospital Management System in Bangalore, Karnataka",
     title: "Hospital ERP Software & Hospital Management System, Bangalore | Vision Reality",
     description: "Vision Reality Hospital ERP: cloud hospital management system for appointments, patient records, billing, pharmacy and lab. Demo in Bangalore and Karnataka.",
-    keywords: ["hospital ERP", "hospital management system", "hospital management software", "hospital ERP software Bangalore", "clinic management software Karnataka", "hospital billing software", "patient management system", "Vision Reality Hospital ERP"],
+    how: [["Free demo", "We understand how your hospital works today and show you the system."], ["Choose modules", "You pick what you need now. More can be added later."], ["Setup and data", "We create your cloud account, configure it and help bring in your existing records."], ["Training", "Your staff learn the screens they will use every day."], ["Go live and support", "You start using it, and our team hosts, updates and supports it."]],
+    about: [["What our hospital management system does", "Vision Reality Hospital ERP is hospital management software, often called an HMS or HMIS. It connects patient registration, appointments, OPD and IPD, electronic medical records, hospital billing, pharmacy and laboratory."], ["For hospitals and clinics in Bangalore and Karnataka", "We offer this cloud based system to clinics, nursing homes and multi-speciality hospitals in Bangalore and across Karnataka."]],
+    keywords: ["hospital ERP", "hospital management system", "hospital management software", "hospital ERP software Bangalore", "clinic management software Karnataka", "hospital billing software", "patient management system", "Vision Reality Hospital ERP", "hospital software", "hospital administration system", "HMS software", "HMIS", "clinic management software", "clinic software", "nursing home management software", "patient registration software", "OPD management system", "IPD management system", "doctor appointment software", "electronic medical records", "EMR software", "hospital billing system", "pharmacy management software", "laboratory information system", "hospital inventory management", "cloud based hospital management system", "best hospital management software", "hospital management software in Bangalore", "hospital management system Karnataka"],
     summary: "Front desk, doctors, billing, pharmacy and lab working from the same cloud system.",
     roles: [
       ["Management", "Dashboards for patients, revenue, beds and stock."],
@@ -99,6 +110,8 @@ export const ERPS = [
       ["Reports and security", ["Daily collection report", "Dashboards", "Role-based logins", "Cloud hosting and backup"]],
     ],
     faqs: [
+      ["What is the difference between HMS, HMIS and hospital ERP?", "People use these names for software that runs a hospital's registration, clinical records, billing and stores."],
+      ["How much does a hospital ERP cost?", "It depends on your size and the modules you choose. Contact us for a quote."],
       ["What is a hospital ERP or hospital management system?", "Software that connects registration, appointments, records, billing, pharmacy and lab in one system."],
       ["Is it suitable for a small clinic?", "Contact us with your size and departments and we will suggest the modules you need."],
       ["Who hosts and maintains it?", "It is cloud hosted and managed by the Vision Reality team."],

@@ -61,10 +61,17 @@ function schema(route) {
       publisher: { "@type": "Organization", name: "Vision Reality" },
     });
   }
-  if (erp) {
+  if (SITE && route !== "/") {
+    const parts = route.split("/").slice(1).map((_, i, all) => "/" + all.slice(0, i + 1).join("/"));
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: ["/", ...parts].map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r === "/" ? "Home" : PAGES[r].title.split(/[:|]/)[0].trim(), item: abs(r) })),
+    });
+  }
+  if (app && app.faqs) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: erp.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      mainEntity: app.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");

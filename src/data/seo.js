@@ -7,7 +7,7 @@ const entry = (title, description, keywords) => ({ title, description, keywords 
 export const PAGES = {
   "/": entry("Vision Reality | School, College & Hospital ERP, Software Company in Bangalore",
     "Vision Reality is a Bengaluru IT company with School, College and Hospital ERP software, B2C products, custom software, websites and social media management.",
-    ["Vision Reality", "VisionReality", "ERP company Bangalore", "IT company Karnataka"]),
+    ["Vision Reality", "VisionReality", "Vision Reality Bangalore", "Vision Reality ERP", "Vision Reality software company", "ERP company Bangalore", "IT company Karnataka", "software company Bangalore"]),
   "/products": entry("Products: ERP Software and Apps | Vision Reality",
     "Vision Reality products: School ERP, College ERP, Hospital ERP, Nutri-Uta, Surprise4U and ATS Resume Intelligence.",
     ["Vision Reality products", "ERP software Bangalore", "ERP software Karnataka"]),
