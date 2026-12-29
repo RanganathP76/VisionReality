@@ -30,18 +30,25 @@ export default function Footer() {
             <a href="https://www.facebook.com/profile.php?id=61579933083269" target="_blank" rel="noopener noreferrer">
               <i className="fab fa-facebook"></i>
             </a>
-            <a href="https://upwork.com" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-upwork"></i>
-            </a>
           </div>
         </div>
       </div>
 
-      <nav className="container flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600 pb-8">
-        <Link to="/products">Products</Link>
-        {ERPS.map((e) => <Link key={e.slug} to={`/${e.slug}`}>{e.short}</Link>)}
-        <Link to="/projects">Client Projects</Link>
-        {SERVICE_PAGES.map((x) => <Link key={x.slug} to={`/services/${x.slug}`}>{x.name}</Link>)}
+      <nav className="container grid sm:grid-cols-3 gap-6 text-sm text-gray-600" style={{ paddingBottom: 32 }}>
+        <div className="space-y-2">
+          <p className="font-bold text-gray-900">Products</p>
+          {ERPS.map((e) => <Link key={e.slug} to={`/${e.slug}`} className="block">{e.short}</Link>)}
+        </div>
+        <div className="space-y-2">
+          <p className="font-bold text-gray-900">Services</p>
+          {SERVICE_PAGES.map((x) => <Link key={x.slug} to={`/services/${x.slug}`} className="block">{x.name}</Link>)}
+        </div>
+        <div className="space-y-2">
+          <p className="font-bold text-gray-900">Company</p>
+          <Link to="/projects" className="block">Client Projects</Link>
+          <Link to="/about" className="block">About</Link>
+          <Link to="/contact" className="block">Contact</Link>
+        </div>
       </nav>
 
       <div className="container tiny">

@@ -6,15 +6,6 @@ const LIST = [
     "slug": "cuztory",
     "name": "Cuztory",
     "kind": "E-commerce website",
-    "h1": "Cuztory: e-commerce website we built",
-    "title": "Cuztory Case Study: E-commerce Website Development | Vision Reality",
-    "description": "Case study: how Vision Reality built and delivered a custom e-commerce website with admin panel and order processing for Cuztory.",
-    "keywords": [
-      "Cuztory case study",
-      "ecommerce website development Bangalore",
-      "custom online store development",
-      "ecommerce admin panel"
-    ],
     "summary": "A custom online store with an admin panel and automated order processing, built for the client.",
     "features": [
       "Custom e-commerce storefront",
@@ -45,15 +36,6 @@ const LIST = [
     "slug": "nutri-uta",
     "name": "Nutri-Uta",
     "kind": "Meal planner web app",
-    "h1": "Nutri-Uta: meal planner web app we built",
-    "title": "Nutri-Uta Case Study: Meal Planner App Development | Vision Reality",
-    "description": "Case study: how Vision Reality built a daily Indian meal planner with personalised portions and nutrition for a client.",
-    "keywords": [
-      "Nutri-Uta case study",
-      "meal planner app development",
-      "health app development Bangalore",
-      "nutrition app developers"
-    ],
     "summary": "A daily Indian meal planner that suggests meals with portions made for each user and shows the nutrition of every plate.",
     "features": [
       "Breakfast, lunch and dinner suggestions",
@@ -92,15 +74,6 @@ const LIST = [
     "slug": "ats-resume-intelligence",
     "name": "ATS Resume Intelligence",
     "kind": "AI resume checker",
-    "h1": "ATS Resume Intelligence: ai resume checker we built",
-    "title": "ATS Resume Checker Case Study: AI App Development | Vision Reality",
-    "description": "Case study: how Vision Reality built an ATS resume checker that scores a resume against a job description, for a client.",
-    "keywords": [
-      "ATS resume checker development",
-      "AI app development Bangalore",
-      "resume analyser case study",
-      "AI SaaS developers"
-    ],
     "summary": "A web app that scores a resume against a job description and shows what to fix.",
     "features": [
       "Eight scores, from ATS readability to recruiter readiness",
@@ -130,15 +103,6 @@ const LIST = [
     "slug": "surprise4u",
     "name": "Surprise4U",
     "kind": "Digital gift web app",
-    "h1": "Surprise4U: digital gift web app we built",
-    "title": "Surprise4U Case Study: Web App Development | Vision Reality",
-    "description": "Case study: how Vision Reality built an online birthday surprise creator with photos, music, payment and a shareable link.",
-    "keywords": [
-      "Surprise4U case study",
-      "web app development Bangalore",
-      "digital gift website development",
-      "payment integration developers"
-    ],
     "summary": "A web app where people create an interactive birthday surprise and share it as a link.",
     "features": [
       "Scratch card and age reveal",
@@ -176,15 +140,6 @@ const LIST = [
     "slug": "kalki-motors",
     "name": "Kalki Motors",
     "kind": "Service booking portal",
-    "h1": "Kalki Motors: service booking portal we built",
-    "title": "Kalki Motors Case Study: Booking Website Development | Vision Reality",
-    "description": "Case study: how Vision Reality built a two-wheeler service booking portal with live location and an admin dashboard.",
-    "keywords": [
-      "Kalki Motors case study",
-      "booking website development",
-      "service booking portal Bangalore",
-      "two wheeler service booking software"
-    ],
     "summary": "A two-wheeler sales and doorstep service booking portal for many brands.",
     "features": [
       "Service booking with live location",

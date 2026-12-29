@@ -1,20 +1,24 @@
 import { Link } from "react-router-dom";
 import { ERPS } from "../data/erps";
+import { addonsFor } from "../data/erpExtras";
+import { Section, Checks, card, btnLine, gold } from "./ui";
 
 export default function ProductSections() {
   return (
-    <section className="py-20 px-8 text-center bg-[#fdfaf6]">
-      <span className="text-[#b8860b] font-semibold tracking-wider uppercase text-sm">Our Products</span>
-      <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-12">ERP Software by Vision Reality</h2>
-      <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <Section tint eyebrow="Our products" title="ERP software developed by Vision Reality" text="Five cloud products, each built around the daily work of one kind of institution or business. We develop, host and support them.">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {ERPS.map((p) => (
-          <Link key={p.slug} to={`/${p.slug}`} className="p-8 bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-xl hover:border-[#b8860b]/30 transition-all text-left flex flex-col">
-            <h3 className="text-xl font-bold mb-3 text-gray-900">{p.name}</h3>
-            <p className="text-gray-600 text-sm mb-6 flex-grow">{p.summary}</p>
-            <span className="font-semibold text-[#b8860b]">View all features →</span>
-          </Link>
+          <article key={p.slug} className={`${card} flex flex-col`}>
+            <h3 className="text-xl font-bold text-gray-900">{p.name}</h3>
+            <p className="mt-2 mb-4 text-sm text-gray-600 leading-relaxed">{p.summary}</p>
+            <Checks items={p.groups.slice(0, 4).map(([name]) => name)} />
+            <p className={`mt-4 mb-5 text-xs font-semibold ${gold}`}>
+              {p.groups.reduce((n, [, list]) => n + list.length, 0)} features · {addonsFor(p.slug).length} add-ons
+            </p>
+            <Link to={`/${p.slug}`} className={`${btnLine} mt-auto`}>Explore {p.short}</Link>
+          </article>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -9,18 +9,23 @@
       "permanent": true
     },
     {
-      "source": "/products/nutri-uta",
-      "destination": "/projects/nutri-uta",
+      "source": "/projects/:slug",
+      "destination": "/projects",
       "permanent": true
     },
     {
-      "source": "/products/ats-resume-intelligence",
-      "destination": "/projects/ats-resume-intelligence",
+      "source": "/products/nutri-uta",
+      "destination": "/projects",
       "permanent": true
     },
     {
       "source": "/products/surprise4u",
-      "destination": "/projects/surprise4u",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/products/ats-resume-intelligence",
+      "destination": "/projects",
       "permanent": true
     }
   ]

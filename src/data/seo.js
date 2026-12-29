@@ -1,5 +1,4 @@
 import { ERPS } from "./erps";
-import { PROJECTS } from "./projects";
 import { SERVICE_PAGES } from "./services";
 
 const entry = (title, description, keywords) => ({ title, description, keywords });
@@ -12,10 +11,9 @@ export const PAGES = {
     "Vision Reality ERP products for schools, colleges, hospitals, gyms and salons in Bangalore and Karnataka.",
     ["Vision Reality products", "ERP software Bangalore", "ERP software Karnataka"]),
   ...Object.fromEntries(ERPS.map((e) => [`/${e.slug}`, entry(e.title, e.description, e.keywords)])),
-  "/projects": entry("Client Projects & Case Studies | Vision Reality",
-    "Websites and web apps Vision Reality has built and delivered for clients.",
-    ["Vision Reality projects", "software case studies", "web development portfolio Bangalore"]),
-  ...Object.fromEntries(PROJECTS.map((p) => [`/projects/${p.slug}`, entry(p.title, p.description, p.keywords)])),
+  "/projects": entry("Client Projects We Developed | Vision Reality, Bangalore",
+    "Websites and web apps that Vision Reality developed as a service for its clients. These products belong to the clients.",
+    ["Vision Reality client projects", "web development portfolio Bangalore", "website development work Karnataka", "app development company portfolio"]),
   "/services": entry("Software, Website & Social Media Services in Bangalore | Vision Reality",
     "Custom software, websites, social media management, digital marketing, SEO and automation from Vision Reality, Bengaluru.",
     ["IT services Bangalore", "digital marketing Bangalore", "SEO services Karnataka"]),

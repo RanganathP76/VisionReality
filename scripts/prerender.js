@@ -49,9 +49,8 @@ function schema(route) {
   const graph = [organization];
   if (route === "/" && SITE) graph.push({ "@type": "WebSite", name: "Vision Reality", url: abs("/") });
   const erp = ERPS.find((e) => `/${e.slug}` === route);
-  const project = PROJECTS.find((p) => `/projects/${p.slug}` === route);
-  if (project) {
-    graph.push({ "@type": "CreativeWork", name: project.name, description: project.description, creator: { "@type": "Organization", name: "Vision Reality" } });
+  if (route === "/projects") {
+    graph.push({ "@type": "ItemList", itemListElement: PROJECTS.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "CreativeWork", name: x.name, description: x.summary, creator: { "@type": "Organization", name: "Vision Reality" } } })) });
   }
   const app = erp;
   if (app) {

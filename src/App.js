@@ -8,10 +8,11 @@ import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import Projects from "./pages/Projects";
 import Detail from "./pages/Detail";
+import ErpPage from "./pages/ErpPage";
+import { PageHero, Cta } from "./components/ui";
 import ProductSections from "./components/ProductSections";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import { ERPS } from "./data/erps";
-import { PROJECTS } from "./data/projects";
 import { SERVICE_PAGES } from "./data/services";
 import { PAGES } from "./data/seo";
 
@@ -24,7 +25,7 @@ export default function App(){
       document.title = page.title;
       document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
     }
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
@@ -37,10 +38,9 @@ export default function App(){
         <Route path="/services" element={<Services/>} />
         <Route path="/contact" element={<Contact/>} />
         <Route path="/projects" element={<Projects/>} />
-        <Route path="/products" element={<><h1 className="text-4xl font-extrabold text-center pt-16 pb-4 px-6">Vision Reality Products</h1><ProductSections/></>} />
-        {ERPS.map((e) => <Route key={e.slug} path={`/${e.slug}`} element={<Detail eyebrow={e.name} item={e} interest={e.short} />} />)}
-        {PROJECTS.map((p) => <Route key={p.slug} path={`/projects/${p.slug}`} element={<Detail eyebrow="Client Project · Case Study" item={p} project />} />)}
-        {SERVICE_PAGES.map((s) => <Route key={s.slug} path={`/services/${s.slug}`} element={<Detail eyebrow="Our Services" item={s} interest={s.name} />} />)}
+        <Route path="/products" element={<><PageHero eyebrow="Products" title="Vision Reality ERP software" text="Cloud ERP products for schools, colleges, hospitals, gyms and salons in Bangalore and Karnataka."/><ProductSections/><Cta title="Which ERP do you need?"/></>} />
+        {ERPS.map((e) => <Route key={e.slug} path={`/${e.slug}`} element={<ErpPage erp={e} />} />)}
+        {SERVICE_PAGES.map((s) => <Route key={s.slug} path={`/services/${s.slug}`} element={<Detail item={s} />} />)}
       </Routes>
       <Footer />
     </>
