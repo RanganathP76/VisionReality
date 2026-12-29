@@ -117,4 +117,252 @@ export const ERPS = [
       ["Who hosts and maintains it?", "It is cloud hosted and managed by the Vision Reality team."],
     ],
   },
+  {
+    "slug": "gym-erp",
+    "name": "Vision Reality Gym ERP",
+    "short": "Gym ERP",
+    "h1": "Gym ERP & Gym Management Software in Bangalore, Karnataka",
+    "title": "Gym Management Software & Gym ERP, Bangalore | Vision Reality",
+    "description": "Vision Reality Gym ERP: gym management software for memberships, fees, attendance, trainers and renewals. Demo in Bangalore and Karnataka.",
+    "keywords": [
+      "gym ERP",
+      "gym management software",
+      "gym management system",
+      "gym software Bangalore",
+      "fitness center management software",
+      "gym membership management software",
+      "gym billing software",
+      "gym attendance system",
+      "fitness club software",
+      "gym app",
+      "gym software Karnataka",
+      "Vision Reality Gym ERP"
+    ],
+    "summary": "Memberships, payments, attendance and trainers in one cloud system.",
+    "roles": [
+      [
+        "Owner",
+        "Revenue, renewals and member numbers."
+      ],
+      [
+        "Front desk",
+        "Enquiries, sign-ups and billing."
+      ],
+      [
+        "Trainers",
+        "Member plans and attendance."
+      ]
+    ],
+    "groups": [
+      [
+        "Members",
+        [
+          "Enquiry follow-up",
+          "Member profiles",
+          "Membership plans",
+          "Renewal reminders",
+          "Freeze and transfer"
+        ]
+      ],
+      [
+        "Billing",
+        [
+          "Fee collection",
+          "Online payment",
+          "Receipts",
+          "Due tracking",
+          "Expenses"
+        ]
+      ],
+      [
+        "Attendance and training",
+        [
+          "Member check-in",
+          "Staff attendance",
+          "Trainer allotment",
+          "Workout plans",
+          "Diet notes"
+        ]
+      ],
+      [
+        "Business",
+        [
+          "Product sales and stock",
+          "Messages and offers",
+          "Dashboards",
+          "Reports",
+          "Role-based logins"
+        ]
+      ]
+    ],
+    "about": [
+      [
+        "What our Gym ERP does",
+        "Vision Reality Gym ERP is cloud software that runs a gym's daily work in one place. We develop it, host it and support it."
+      ]
+    ],
+    "how": [
+      [
+        "Free demo",
+        "We understand how your gym works and show you the system."
+      ],
+      [
+        "Choose modules",
+        "Pick what you need now."
+      ],
+      [
+        "Setup",
+        "We create your cloud account and configure it."
+      ],
+      [
+        "Training",
+        "Your team learns the screens they use."
+      ],
+      [
+        "Go live and support",
+        "We host, update and support it."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do we need our own server?",
+        "No. It is cloud hosted and the Vision Reality team manages it."
+      ],
+      [
+        "Can it be customised?",
+        "Yes. Tell us your process and we will set up and adapt the modules."
+      ],
+      [
+        "What does it cost?",
+        "It depends on your gym's size and the modules you choose. Contact us for a quote."
+      ],
+      [
+        "Who can use it?",
+        "Owners, front desk staff and trainers."
+      ]
+    ]
+  },
+  {
+    "slug": "salon-erp",
+    "name": "Vision Reality Salon ERP",
+    "short": "Salon ERP",
+    "h1": "Salon ERP & Salon Management Software in Bangalore, Karnataka",
+    "title": "Salon Software & Salon Management System, Bangalore | Vision Reality",
+    "description": "Vision Reality Salon ERP: salon management software for appointments, billing, staff, inventory and customers. Demo in Bangalore and Karnataka.",
+    "keywords": [
+      "salon ERP",
+      "saloon ERP",
+      "salon management software",
+      "salon management system",
+      "salon software Bangalore",
+      "saloon software",
+      "salon billing software",
+      "salon appointment booking software",
+      "spa management software",
+      "beauty parlour software",
+      "salon software Karnataka",
+      "Vision Reality Salon ERP"
+    ],
+    "summary": "Appointments, billing, staff and stock in one cloud system.",
+    "roles": [
+      [
+        "Owner",
+        "Sales, staff performance and stock."
+      ],
+      [
+        "Reception",
+        "Bookings and billing."
+      ],
+      [
+        "Stylists",
+        "Their appointments and services."
+      ]
+    ],
+    "groups": [
+      [
+        "Appointments",
+        [
+          "Booking calendar",
+          "Walk-in queue",
+          "Staff-wise slots",
+          "Reminders"
+        ]
+      ],
+      [
+        "Billing",
+        [
+          "Service and product billing",
+          "Packages and memberships",
+          "Online payment",
+          "Receipts",
+          "Offers and discounts"
+        ]
+      ],
+      [
+        "Customers",
+        [
+          "Customer profiles",
+          "Visit history",
+          "Loyalty points",
+          "Messages"
+        ]
+      ],
+      [
+        "Staff and stock",
+        [
+          "Staff attendance",
+          "Commission",
+          "Product stock",
+          "Low stock alerts",
+          "Reports and dashboards"
+        ]
+      ]
+    ],
+    "about": [
+      [
+        "What our Salon ERP does",
+        "Vision Reality Salon ERP is cloud software that runs a salon's daily work in one place. We develop it, host it and support it."
+      ]
+    ],
+    "how": [
+      [
+        "Free demo",
+        "We understand how your salon works and show you the system."
+      ],
+      [
+        "Choose modules",
+        "Pick what you need now."
+      ],
+      [
+        "Setup",
+        "We create your cloud account and configure it."
+      ],
+      [
+        "Training",
+        "Your team learns the screens they use."
+      ],
+      [
+        "Go live and support",
+        "We host, update and support it."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do we need our own server?",
+        "No. It is cloud hosted and the Vision Reality team manages it."
+      ],
+      [
+        "Can it be customised?",
+        "Yes. Tell us your process and we will set up and adapt the modules."
+      ],
+      [
+        "What does it cost?",
+        "It depends on your salon's size and the modules you choose. Contact us for a quote."
+      ],
+      [
+        "Who can use it?",
+        "Salon, spa and beauty parlour owners and their staff."
+      ]
+    ]
+  },
 ];

@@ -20,7 +20,7 @@ esbuild.buildSync({
   logLevel: "warning",
 });
 
-const { render, PAGES, ERPS, B2C, SITE_CONFIG } = require(bundle);
+const { render, PAGES, ERPS, PROJECTS, SITE_CONFIG } = require(bundle);
 const SITE = SITE_CONFIG.siteUrl.trim().replace(/\/+$/, "");
 if (SITE && !/^https:\/\//.test(SITE)) throw new Error('siteUrl in site.json must start with "https://"');
 
@@ -49,15 +49,19 @@ function schema(route) {
   const graph = [organization];
   if (route === "/" && SITE) graph.push({ "@type": "WebSite", name: "Vision Reality", url: abs("/") });
   const erp = ERPS.find((e) => `/${e.slug}` === route);
-  const app = erp || B2C.find((p) => `/products/${p.slug}` === route);
+  const project = PROJECTS.find((p) => `/projects/${p.slug}` === route);
+  if (project) {
+    graph.push({ "@type": "CreativeWork", name: project.name, description: project.description, creator: { "@type": "Organization", name: "Vision Reality" } });
+  }
+  const app = erp;
   if (app) {
     graph.push({
       "@type": "SoftwareApplication",
       name: app.name,
       description: app.description,
-      applicationCategory: erp ? "BusinessApplication" : "WebApplication",
+      applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      featureList: erp ? erp.groups.flatMap(([, list]) => list) : app.features,
+      featureList: erp.groups.flatMap(([, list]) => list),
       publisher: { "@type": "Organization", name: "Vision Reality" },
     });
   }

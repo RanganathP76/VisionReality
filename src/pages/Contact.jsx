@@ -194,9 +194,8 @@ export default function Contact() {
                       <option value="School ERP">School ERP</option>
                       <option value="College ERP">College ERP</option>
                       <option value="Hospital ERP">Hospital ERP</option>
-                      <option value="Nutri-Uta">Nutri-Uta</option>
-                      <option value="Surprise4U">Surprise4U</option>
-                      <option value="ATS Resume Intelligence">ATS Resume Intelligence</option>
+                      <option value="Gym ERP">Gym ERP</option>
+                      <option value="Salon ERP">Salon ERP</option>
                       <option value="Custom Software Development">Custom Software Development</option>
                       <option value="Website Development">Website Development</option>
                     </optgroup>

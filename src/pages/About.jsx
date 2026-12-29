@@ -17,7 +17,7 @@ function About() {
     {
       icon: Lightbulb,
       title: "Entrepreneurial DNA",
-      desc: "We build and scale our own profitable ventures (like Cuztory.in). We apply those exact same proven frameworks to your business."
+      desc: "We develop our own ERP products and build custom software for clients."
     },
     {
       icon: Rocket,
@@ -115,10 +115,7 @@ function About() {
         >
           <h3 className="text-3xl font-extrabold mb-6 text-[#b8860b]">Built by Engineers & Entrepreneurs</h3>
           <p className="text-lg text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
-            What makes us different? We actually use the technology we sell. Through our own ventures 
-            like <strong>Cuztory.in</strong>, we've navigated the complexities of high-volume e-commerce, 
-            logistics automation, and aggressive digital marketing. When you hire Vision Reality, you aren't 
-            just getting coders—you are getting battle-tested digital operators.
+            We develop our own ERP software for schools, colleges, hospitals, gyms and salons, and we build websites and apps for clients. When you hire Vision Reality, you work with people who design, build and support real software.
           </p>
           <div className="inline-block px-6 py-2 border border-gray-700 rounded-full text-sm font-semibold tracking-wide text-gray-400 uppercase">
             Your Idea → Our Infrastructure → Unstoppable Growth

@@ -4,7 +4,7 @@ import App from "./App";
 
 export { PAGES } from "./data/seo";
 export { ERPS } from "./data/erps";
-export { B2C } from "./data/b2c";
+export { PROJECTS } from "./data/projects";
 export { default as SITE_CONFIG } from "./data/site.json";
 
 export const render = (url) =>

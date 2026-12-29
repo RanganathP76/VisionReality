@@ -1,7 +1,6 @@
 import "./footer.css";
 import { Link } from "react-router-dom";
 import { ERPS } from "../data/erps";
-import { B2C } from "../data/b2c";
 import { SERVICE_PAGES } from "../data/services";
 
 export default function Footer() {
@@ -41,7 +40,7 @@ export default function Footer() {
       <nav className="container flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600 pb-8">
         <Link to="/products">Products</Link>
         {ERPS.map((e) => <Link key={e.slug} to={`/${e.slug}`}>{e.short}</Link>)}
-        {B2C.map((p) => <Link key={p.slug} to={`/products/${p.slug}`}>{p.name}</Link>)}
+        <Link to="/projects">Client Projects</Link>
         {SERVICE_PAGES.map((x) => <Link key={x.slug} to={`/services/${x.slug}`}>{x.name}</Link>)}
       </nav>
 

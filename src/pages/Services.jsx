@@ -72,8 +72,7 @@ function Services() {
   ];
 
   const products = [
-    "Business Management Software", "CRM Solutions", "Booking Systems", 
-    "Ecommerce Solutions", "Productivity Tools", "Digital Templates", "SaaS Products"
+    "School ERP", "College ERP", "Hospital ERP", "Gym ERP", "Salon ERP"
   ];
 
   return (

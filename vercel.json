@@ -1,1 +1,27 @@
-{ "buildCommand": "npm run build", "outputDirectory": "build", "trailingSlash": false }
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/products/nutri-uta",
+      "destination": "/projects/nutri-uta",
+      "permanent": true
+    },
+    {
+      "source": "/products/ats-resume-intelligence",
+      "destination": "/projects/ats-resume-intelligence",
+      "permanent": true
+    },
+    {
+      "source": "/products/surprise4u",
+      "destination": "/projects/surprise4u",
+      "permanent": true
+    }
+  ]
+}

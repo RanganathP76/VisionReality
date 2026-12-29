@@ -9,7 +9,7 @@ export default function Header() {
     { to: "/", label: "Home" },
     { to: "/products", label: "Products" },
     { to: "/services", label: "Services" },
-    { to: "/portfolio", label: "Portfolio" },
+    { to: "/projects", label: "Client Projects" },
     { to: "/about", label: "About" },
     { to: "/contact", label: "Contact" },
   ];

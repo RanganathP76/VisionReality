@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
+import { ownership } from "../data/projects";
 
 const gold = "text-[#b8860b]";
 const btn = "inline-block px-8 py-3 rounded-full font-semibold transition";
 
-export default function Detail({ eyebrow, item, interest, children }) {
+export default function Detail({ eyebrow, item, interest, project, children }) {
   const count = item.groups ? item.groups.reduce((n, [, list]) => n + list.length, 0) : 0;
-  const contact = `/contact?interest=${encodeURIComponent(interest)}`;
+  const contact = project ? "/contact" : `/contact?interest=${encodeURIComponent(interest)}`;
   return (
     <div className="bg-[#faf9f6] text-gray-900">
       <section className="py-20 px-6 text-center bg-gradient-to-br from-[#f8f5f0] to-[#eae4da]">
@@ -14,11 +15,23 @@ export default function Detail({ eyebrow, item, interest, children }) {
         <h1 className="text-4xl md:text-5xl font-extrabold mt-4 max-w-4xl mx-auto leading-tight">{item.h1}</h1>
         <p className="mt-6 text-lg text-gray-700 max-w-2xl mx-auto">{item.summary}</p>
         <div className="mt-8 flex flex-wrap gap-4 justify-center">
-          <Link to={contact} className={`${btn} bg-[#b8860b] text-white shadow-lg`}>{item.features ? "Contact us" : "Book a free demo"}</Link>
+          <Link to={contact} className={`${btn} bg-[#b8860b] text-white shadow-lg`}>{project ? "Build something like this" : "Book a free demo"}</Link>
           <a href="tel:+917483388536" className={`${btn} border border-[#b8860b] ${gold}`}>Call +91 74833 88536</a>
-          {item.url && <a href={item.url} target="_blank" rel="noopener noreferrer" className={`${btn} bg-gray-900 text-white`}>Open {item.name}</a>}
+          {item.liveUrl && <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-gray-900 text-white`}>View live</a>}
         </div>
       </section>
+
+      {project && (
+        <p className="pt-10 px-6 max-w-3xl mx-auto text-center text-gray-600">{ownership(item)}</p>
+      )}
+
+      {item.screenshots?.length > 0 && (
+        <section className="pt-10 px-6 max-w-5xl mx-auto grid gap-6">
+          {item.screenshots.map((src, i) => (
+            <img key={src} src={src} alt={`${item.name} screenshot ${i + 1}`} className="w-full rounded-2xl shadow-lg" loading="lazy" />
+          ))}
+        </section>
+      )}
 
       {item.about && (
         <section className="py-16 px-6 max-w-3xl mx-auto">
@@ -31,8 +44,7 @@ export default function Detail({ eyebrow, item, interest, children }) {
         </section>
       )}
 
-      {item.who && <p className="pt-12 px-6 max-w-3xl mx-auto text-center text-lg text-gray-700">{item.who}</p>}
-
+      
       {item.how && (
         <section className="py-16 px-6 max-w-3xl mx-auto">
           <h2 className="text-3xl font-extrabold mb-8 text-center">How it works</h2>
@@ -84,7 +96,7 @@ export default function Detail({ eyebrow, item, interest, children }) {
 
       {item.features && (
         <section className="py-16 px-6 max-w-3xl mx-auto">
-          <h2 className="text-3xl font-extrabold mb-8 text-center">Features</h2>
+          <h2 className="text-3xl font-extrabold mb-8 text-center">{project ? "What we delivered" : "Features"}</h2>
           <ul className="space-y-3">
             {item.features.map((f) => (
               <li key={f} className="flex items-start p-4 bg-white rounded-xl border border-gray-100">
@@ -93,21 +105,6 @@ export default function Detail({ eyebrow, item, interest, children }) {
             ))}
           </ul>
           {item.note && <p className="mt-6 text-sm text-gray-500">{item.note}</p>}
-        </section>
-      )}
-
-      {item.pricing && (
-        <section className="py-16 px-6 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-extrabold mb-8 text-center">Plans and prices</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {item.pricing.map(([name, price, text]) => (
-              <div key={name} className="p-6 bg-white rounded-2xl shadow-md border border-gray-100 text-center">
-                <h3 className="font-bold">{name}</h3>
-                <p className={`text-3xl font-extrabold my-3 ${gold}`}>{price}</p>
-                <p className="text-gray-600 text-sm">{text}</p>
-              </div>
-            ))}
-          </div>
         </section>
       )}
 
