@@ -120,6 +120,4 @@ if (SITE) {
 }
 fs.writeFileSync(path.join(build, "robots.txt"), robots);
 
-const rows = Object.entries(PAGES).map(([r, m]) => `| \`${r}\` | ${m.title.replace(/\|/g, "-")} | ${m.keywords.join(", ")} |`);
-fs.writeFileSync(path.join(root, "KEYWORDS.md"), `# SEO keywords by page\n\n| Page | Google title | Keywords |\n|---|---|---|\n${rows.join("\n")}\n`);
-console.log(`Prerendered ${rows.length} pages.`);
+console.log(`Prerendered ${Object.keys(PAGES).length} pages.`);
