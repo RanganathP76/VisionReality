@@ -1,9 +1,9 @@
-import { PageHero, Section, Steps, Cta, card, gold } from "../components/ui";
+import { Band, Reveal, Hero, Flow, More, Cta } from "../components/ui";
 
 const DO = [
-  ["ERP products", "Software we develop and offer to schools, colleges, hospitals, gyms and salons."],
-  ["Development services", "Websites, apps and custom software built for clients and handed over to them."],
-  ["Social media and marketing", "Scripts, shooting, editing, posting, ads and reports."],
+  ["ERP products", "Software we develop and offer to schools, colleges, hospitals, gyms and salons.", "/products", "See products"],
+  ["Development services", "Websites, apps and custom software built for clients and handed over to them.", "/services", "See services"],
+  ["Social media and marketing", "Scripts, shooting, editing, posting, ads and reports.", "/services/social-media-management", "See what is included"],
 ];
 const VALUES = [
   ["Clear communication", "You know what is being built, what it costs and when to expect it."],
@@ -17,28 +17,28 @@ const PROCESS = [
   ["Support", "We stay available for changes and help."],
 ];
 
-const Cards = ({ items }) => (
-  <div className="grid md:grid-cols-3 gap-6">
-    {items.map(([title, text]) => (
-      <div key={title} className={card}><h3 className="font-bold text-lg text-gray-900">{title}</h3><p className="mt-2 text-sm text-gray-600 leading-relaxed">{text}</p></div>
-    ))}
-  </div>
-);
-
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="About Vision Reality" text="An IT product and service company in Bengaluru, started in 2025." />
-      <Section title="Our founder">
-        <div className={`${card} max-w-3xl mx-auto text-center`}>
-          <h3 className="text-2xl font-bold text-gray-900">Ranganath P</h3>
-          <p className={`font-semibold mb-4 ${gold}`}>Founder, Vision Reality</p>
-          <p className="text-gray-600 leading-relaxed">Ranganath P started Vision Reality in 2025 to build software products and give businesses one dependable technology team.</p>
-        </div>
-      </Section>
-      <Section tint title="What we do"><Cards items={DO} /></Section>
-      <Section title="What we stand for"><Cards items={VALUES} /></Section>
-      <Section tint title="How we work"><Steps items={PROCESS} /></Section>
+      <Hero current="About" title="About Vision Reality" text="An IT product and service company in Bengaluru, started in 2025."
+        aside={<ul className="hero-list"><li>ERP products</li><li>Software and website development</li><li>Social media management</li><li>Bengaluru, Karnataka</li></ul>} />
+      <Band title="Our founder">
+        <Reveal className="founder">
+          <div className="mono" aria-hidden="true">RP</div>
+          <div>
+            <h3 style={{ fontSize: "1.8rem" }}>Ranganath P</h3>
+            <p className="gold" style={{ fontWeight: 600, margin: "4px 0 14px" }}>Founder, Vision Reality</p>
+            <p style={{ maxWidth: 640, fontSize: "1.12rem" }}>Ranganath P started Vision Reality in 2025 to build software products and give businesses one dependable technology team.</p>
+          </div>
+        </Reveal>
+      </Band>
+      <Band tone="cream" title="What we do">
+        <Reveal className="trio">{DO.map(([t, d, to, l]) => <div key={t}><h3>{t}</h3><p>{d}</p><More to={to}>{l}</More></div>)}</Reveal>
+      </Band>
+      <Band tone="dark" title="What we stand for">
+        <div className="addons">{VALUES.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
+      </Band>
+      <Band title="How we work"><Flow items={PROCESS} /></Band>
       <Cta title="Work with us" label="Get in touch" />
     </>
   );

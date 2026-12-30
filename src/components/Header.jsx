@@ -1,40 +1,64 @@
-import { Link, NavLink } from "react-router-dom";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X, Phone } from "lucide-react";
+import { ERPS } from "../data/erps";
+import { SERVICE_PAGES } from "../data/services";
+import { PHONES } from "../data/contact";
 
-const LINKS = [
-  ["/", "Home"],
-  ["/products", "Products"],
-  ["/services", "Services"],
-  ["/projects", "Client Projects"],
-  ["/about", "About"],
-  ["/contact", "Contact"],
-];
+const MENUS = {
+  "/products": ERPS.map((e) => [`/${e.slug}`, e.short, `${e.groups.length} modules`]),
+  "/services": SERVICE_PAGES.map((s) => [`/services/${s.slug}`, s.name, s.groups.map(([g]) => g).slice(0, 3).join(", ")]),
+};
+const NAV = [["/", "Home"], ["/products", "Products"], ["/services", "Services"], ["/projects", "Client Projects"], ["/about", "About"], ["/contact", "Contact"]];
 
 export default function Header() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  const style = ({ isActive }) =>
-    `py-2 border-b-2 transition hover:text-[#b8860b] ${isActive ? "text-[#b8860b] border-[#b8860b]" : "border-transparent"}`;
+  const [scrolled, setScrolled] = useState(false);
+  const [shut, setShut] = useState(false);
+
+  useEffect(() => { setOpen(false); setShut(true); }, [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#faf9f6] border-b border-yellow-200 shadow-sm">
-      <div className="max-w-6xl mx-auto flex items-center justify-between px-5 md:px-8 h-16 md:h-20">
-        <Link to="/" onClick={close} className="text-2xl md:text-3xl font-extrabold text-gray-900">
-          Vision<span className="text-[#b8860b]">Reality</span>
-        </Link>
-        <nav className="hidden lg:flex gap-7 font-semibold text-gray-800">
-          {LINKS.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"} className={style}>{label}</NavLink>)}
+    <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
+      <div className="wrap hdr-in">
+        <Link to="/" className="logo">Vision<span>Reality</span></Link>
+        <nav className="nav" aria-label="Main">
+          {NAV.map(([to, label]) => (
+            <div key={to} className="nav-item" onMouseEnter={() => setShut(false)} onFocus={() => setShut(false)}>
+              <NavLink to={to} end={to === "/"} className={({ isActive }) => `nav-link ${isActive ? "on" : ""}`}>
+                {label}{MENUS[to] && <ChevronDown />}
+              </NavLink>
+              {MENUS[to] && (
+                <div className={`drop ${shut ? "closed" : ""}`}>
+                  {MENUS[to].map(([href, name, note]) => <Link key={href} to={href} onClick={(ev) => { ev.currentTarget.blur(); setShut(true); }}><strong>{name}</strong><small>{note}</small></Link>)}
+                </div>
+              )}
+            </div>
+          ))}
         </nav>
-        <button className="lg:hidden p-2 rounded-lg border border-yellow-300 text-[#b8860b]" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
+        {PHONES[0] && <a href={`tel:${PHONES[0].tel}`} className="btn btn-gold call"><Phone />Call us</a>}
+        <button type="button" className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
-      {open && (
-        <nav className="lg:hidden flex flex-col px-5 pb-4 font-semibold text-gray-800 border-t border-yellow-100">
-          {LINKS.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"} onClick={close} className={style}>{label}</NavLink>)}
-        </nav>
-      )}
+
+      <nav className={`drawer ${open ? "open" : ""}`} aria-label="Mobile">
+        {NAV.map(([to, label]) => MENUS[to] ? (
+          <details key={to}>
+            <summary>{label}</summary>
+            <Link to={to}>All {label.toLowerCase()}</Link>
+            {MENUS[to].map(([href, name]) => <Link key={href} to={href}>{name}</Link>)}
+          </details>
+        ) : <Link key={to} to={to}>{label}</Link>)}
+        <div className="btns">
+          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="btn btn-gold"><Phone />{p.label}</a>)}
+        </div>
+      </nav>
     </header>
   );
 }

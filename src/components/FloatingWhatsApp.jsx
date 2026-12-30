@@ -1,14 +1,11 @@
-function FloatingWhatsApp() {
+import { MessageCircle } from "lucide-react";
+import { PHONES } from "../data/contact";
+
+export default function FloatingWhatsApp() {
+  if (!PHONES[0]) return null;
   return (
-    <a
-      href="https://wa.me/917483388536" // replace with your WhatsApp number
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 bg-green-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-600 transition z-50 flex items-center gap-2"
-    >
-      <span className="text-lg">💬</span> Chat
+    <a href={`https://wa.me/${PHONES[0].tel.slice(1)}`} target="_blank" rel="noopener noreferrer" className="wa" aria-label="Chat on WhatsApp">
+      <MessageCircle /><span>Chat</span>
     </a>
   );
 }
-
-export default FloatingWhatsApp;

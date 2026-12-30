@@ -1,59 +1,128 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import ProductSections from "../components/ProductSections";
+import ErpConsole from "../components/ErpConsole";
+import { ERPS } from "../data/erps";
 import { SERVICE_PAGES } from "../data/services";
 import { PROJECTS } from "../data/projects";
-import { PageHero, Section, Cta, card, btnGold, btnLine, gold } from "../components/ui";
+import { Band, Reveal, Checks, Flow, More, Cta } from "../components/ui";
 
+const PILLARS = [
+  ["Products", "ERP software we develop and run for schools, colleges, hospitals, gyms and salons.", "/products", "See the five ERPs"],
+  ["Services", "Custom software, websites and social media management, handled by one team.", "/services", "See our services"],
+  ["Client work", "Websites and web apps we have built and delivered to their owners.", "/projects", "See client projects"],
+];
 const WHY = [
   ["Our own ERP products", "We develop the software ourselves, so we can explain it, change it and support it."],
   ["Cloud hosted and managed", "No server to buy for our ERPs. We host and look after them."],
   ["Set up around your process", "Start with the modules you need and add more later."],
   ["One team", "Software, websites and social media from the same people."],
 ];
+const DELIVER = [
+  ["Understand", "We learn how your institution or business works."],
+  ["Plan", "We agree what to set up or build."],
+  ["Deliver", "We build, test and launch."],
+  ["Support", "We stay available for changes and help."],
+];
+const MODULES = [...new Set(ERPS.flatMap((e) => e.groups.map(([g]) => g)))];
+
+function Explorer() {
+  const [on, setOn] = useState(0);
+  return (
+    <div className="explorer">
+      <div className="explorer-list">
+        {ERPS.map((e, i) => <button key={e.slug} type="button" className={i === on ? "on" : ""} aria-pressed={i === on} onClick={() => setOn(i)}>{e.name.replace("Vision Reality ", "")}</button>)}
+      </div>
+      {ERPS.map((e, i) => (
+        <article key={e.slug} className="panel" hidden={i !== on}>
+          <h3 style={{ fontSize: "1.5rem" }}>{e.name}</h3>
+          <p style={{ margin: "10px 0 20px" }}>{e.summary}</p>
+          <ul className="chips">{e.groups.map(([g]) => <li key={g}>{g}</li>)}</ul>
+          <h4 style={{ margin: "24px 0 12px" }}>Who uses it</h4>
+          <Checks items={e.roles.map(([r]) => r)} />
+          <p style={{ marginTop: 24 }}><Link to={`/${e.slug}`} className="btn btn-gold">Explore {e.short}</Link></p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      <PageHero eyebrow="Vision Reality · Bengaluru" title="ERP software and digital services for growing institutions and businesses" text="We develop ERP products for schools, colleges, hospitals, gyms and salons, and we build websites, custom software and social media presence for clients.">
-        <Link to="/products" className={btnGold}>See our products</Link>
-        <Link to="/services" className={btnLine}>Explore services</Link>
-      </PageHero>
-
-      <ProductSections />
-
-      <Section eyebrow="Why Vision Reality" title="What you get when you work with us">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {WHY.map(([title, text]) => (
-            <div key={title} className={card}><h3 className="font-bold text-gray-900">{title}</h3><p className="mt-2 text-sm text-gray-600 leading-relaxed">{text}</p></div>
-          ))}
+      <section className="hero">
+        <div className="wrap hero-home">
+          <div>
+            <h1>ERP software and digital services for growing institutions and businesses</h1>
+            <p className="lead">We develop ERP products for schools, colleges, hospitals, gyms and salons, and we build websites, custom software and social media presence for clients.</p>
+            <div className="btns">
+              <Link to="/products" className="btn btn-gold">See our products</Link>
+              <Link to="/services" className="btn btn-ghost">Explore services</Link>
+            </div>
+          </div>
+          <ErpConsole />
         </div>
-      </Section>
+      </section>
 
-      <Section tint eyebrow="Services" title="We also build and manage for you">
-        <div className="grid md:grid-cols-3 gap-6">
+      <div className="marquee" aria-hidden="true">
+        <div>{[...MODULES, ...MODULES].map((m, i) => <span key={i}>{m}</span>)}</div>
+      </div>
+
+      <Band title="A product company and a services company">
+        <Reveal className="trio">
+          {PILLARS.map(([t, d, to, label]) => <div key={t}><h3>{t}</h3><p>{d}</p><More to={to}>{label}</More></div>)}
+        </Reveal>
+      </Band>
+
+      <Band tone="cream" title="ERP software developed by Vision Reality" text="Five cloud products, each built around the daily work of one kind of institution or business. Choose one to see what is inside.">
+        <Explorer />
+      </Band>
+
+      <Band title="What you get when you work with us">
+        <div className="duo">
+          {WHY.map(([t, d]) => <Reveal key={t}><h3>{t}</h3><p>{d}</p></Reveal>)}
+        </div>
+      </Band>
+
+      <Band tone="sand" title="We also build and manage for you">
+        <div className="grid3">
           {SERVICE_PAGES.map((s) => (
-            <article key={s.slug} className={`${card} flex flex-col`}>
-              <h3 className="text-xl font-bold text-gray-900">{s.name}</h3>
-              <p className="mt-2 mb-4 text-sm text-gray-600">{s.summary}</p>
-              <p className="mb-5 text-sm text-gray-500">{s.groups.map(([name]) => name).join(" · ")}</p>
-              <Link to={`/services/${s.slug}`} className={`${btnLine} mt-auto`}>Learn more</Link>
-            </article>
+            <Reveal key={s.slug} className="lift">
+              <h3>{s.name}</h3>
+              <p style={{ marginBottom: 16 }}>{s.summary}</p>
+              <ul className="chips" style={{ marginBottom: 20 }}>{s.groups.map(([g]) => <li key={g}>{g}</li>)}</ul>
+              <More to={`/services/${s.slug}`}>Learn more</More>
+            </Reveal>
           ))}
         </div>
-      </Section>
+      </Band>
 
-      <Section eyebrow="Client projects" title="Delivered for our clients" text="Built by us as a service. Owned by our clients.">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <Band title="How we work">
+        <Flow items={DELIVER} />
+      </Band>
+
+      <Band tone="cream" title="Delivered for our clients" text="Built by us as a service. Owned by our clients.">
+        <div className="scroller">
           {PROJECTS.map((p) => (
-            <article key={p.slug} className={card}>
-              <p className={`text-xs uppercase tracking-wider font-semibold ${gold}`}>{p.kind}</p>
-              <h3 className="mt-2 text-lg font-bold text-gray-900">{p.name}</h3>
-              <p className="mt-2 text-sm text-gray-600">{p.summary}</p>
-            </article>
+            <Link key={p.slug} to={`/projects#${p.slug}`} className="lift">
+              <h3>{p.name}</h3>
+              <p className="kind">{p.kind}</p>
+              <p>{p.summary}</p>
+            </Link>
           ))}
         </div>
-        <div className="text-center mt-8"><Link to="/projects" className={btnLine}>Read about each project</Link></div>
-      </Section>
+        <More to="/projects">Read about each project</More>
+      </Band>
+
+      <Band>
+        <Reveal className="founder">
+          <div className="mono" aria-hidden="true">RP</div>
+          <div>
+            <h2>Founded by Ranganath P</h2>
+            <p style={{ margin: "12px 0 16px", maxWidth: 640 }}>Ranganath P started Vision Reality in 2025 to build software products and give businesses one dependable technology team.</p>
+            <More to="/about">About Vision Reality</More>
+          </div>
+        </Reveal>
+      </Band>
 
       <Cta title="Tell us what you need" text="An ERP demo, a new website or help with social media." label="Contact us" />
     </>

@@ -1,11 +1,40 @@
 {
   "siteUrl": "https://vision-reality-4u.vercel.app",
   "googleVerification": "",
+  "phones": [
+    "+91 74833 88536",
+    "",
+    ""
+  ],
   "projects": {
-    "cuztory": { "liveUrl": "https://cuztory.in/", "maintainedByUs": false, "screenshots": ["/images/ecommerce.jpg"] },
-    "nutri-uta": { "liveUrl": "", "maintainedByUs": false, "screenshots": [] },
-    "ats-resume-intelligence": { "liveUrl": "", "maintainedByUs": false, "screenshots": [] },
-    "surprise4u": { "liveUrl": "https://surprise4u.in", "maintainedByUs": false, "screenshots": [] },
-    "kalki-motors": { "liveUrl": "https://kalki-motors.vercel.app/", "maintainedByUs": false, "screenshots": ["/images/kalki-motors.jpg"] }
+    "cuztory": {
+      "liveUrl": "https://cuztory.in/",
+      "maintainedByUs": false,
+      "screenshots": [
+        "/images/ecommerce.jpg"
+      ]
+    },
+    "nutri-uta": {
+      "liveUrl": "",
+      "maintainedByUs": false,
+      "screenshots": []
+    },
+    "ats-resume-intelligence": {
+      "liveUrl": "",
+      "maintainedByUs": false,
+      "screenshots": []
+    },
+    "surprise4u": {
+      "liveUrl": "https://surprise4u.in",
+      "maintainedByUs": false,
+      "screenshots": []
+    },
+    "kalki-motors": {
+      "liveUrl": "https://kalki-motors.vercel.app/",
+      "maintainedByUs": false,
+      "screenshots": [
+        "/images/kalki-motors.jpg"
+      ]
+    }
   }
 }

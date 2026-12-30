@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { PageHero, Section, Checks, Steps, Cta, card, btnGold, btnLine, gold } from "../components/ui";
+import { SERVICE_PAGES } from "../data/services";
+import { Hero, Band, Reveal, Checks, Flow, More, Cta } from "../components/ui";
 
 const PROCESS = [
   ["Discuss", "Tell us about your business and what you want to achieve."],
@@ -12,18 +13,26 @@ export default function Detail({ item }) {
   const contact = `/contact?interest=${encodeURIComponent(item.name)}`;
   return (
     <>
-      <PageHero eyebrow="Our services" title={item.h1} text={item.summary}>
-        <Link to={contact} className={btnGold}>Get a quote</Link>
-        <Link to="/services" className={btnLine}>All services</Link>
-      </PageHero>
-      <Section title="Everything included">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Hero trail={[["Services", "/services"]]} current={item.name} title={item.h1} text={item.summary}
+        aside={<ul className="hero-list">{item.groups.map(([g]) => <li key={g}>{g}</li>)}</ul>}>
+        <Link to={contact} className="btn btn-gold">Get a quote</Link>
+        <Link to="/services" className="btn btn-ghost">All services</Link>
+      </Hero>
+      <Band title="Everything included">
+        <div className="rows">
           {item.groups.map(([name, list]) => (
-            <div key={name} className={card}><h3 className={`text-lg font-bold mb-4 ${gold}`}>{name}</h3><Checks items={list} /></div>
+            <Reveal key={name}><h3 style={{ fontSize: "1.4rem" }}>{name}</h3><Checks items={list} /></Reveal>
           ))}
         </div>
-      </Section>
-      <Section tint title="How we work with you"><Steps items={PROCESS} /></Section>
+      </Band>
+      <Band tone="cream" title="How we work with you"><Flow items={PROCESS} /></Band>
+      <Band title="Our other services">
+        <div className="duo">
+          {SERVICE_PAGES.filter((s) => s.slug !== item.slug).map((s) => (
+            <div key={s.slug}><h3>{s.name}</h3><p style={{ marginBottom: 10 }}>{s.summary}</p><More to={`/services/${s.slug}`}>Learn more</More></div>
+          ))}
+        </div>
+      </Band>
       <Cta title={`Need ${item.name.toLowerCase()}?`} to={contact} label="Contact us" />
     </>
   );
