@@ -77,14 +77,13 @@ export function Faqs({ items }) {
 }
 
 export function Cta({ title, text, to = "/contact", label = "Book a free demo" }) {
-  const phone = PHONES[0];
   return (
     <section className="cta">
       <Reveal className="wrap">
         <div><h2>{title}</h2>{text && <p>{text}</p>}</div>
         <div className="btns">
           <Link to={to} className="btn btn-gold">{label}</Link>
-          {phone && <a href={`tel:${phone.tel}`} className="btn btn-ghost"><Phone />{phone.label}</a>}
+          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="btn btn-ghost"><Phone />{p.label}</a>)}
         </div>
       </Reveal>
     </section>

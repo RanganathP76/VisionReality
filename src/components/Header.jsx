@@ -26,6 +26,15 @@ export default function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
   return (
+    <>
+    {PHONES.length > 0 && (
+      <div className="phonebar">
+        <div className="wrap">
+          <span>Call us</span>
+          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Phone />{p.label}</a>)}
+        </div>
+      </div>
+    )}
     <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap hdr-in">
         <Link to="/" className="logo">Vision<span>Reality</span></Link>
@@ -43,7 +52,14 @@ export default function Header() {
             </div>
           ))}
         </nav>
-        {PHONES[0] && <a href={`tel:${PHONES[0].tel}`} className="btn btn-gold call"><Phone />Call us</a>}
+        {PHONES.length > 0 && (
+          <div className="nav-item callwrap">
+            <button type="button" className="btn btn-gold call"><Phone />Call us<ChevronDown /></button>
+            <div className="drop">
+              {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><strong>{p.label}</strong></a>)}
+            </div>
+          </div>
+        )}
         <button type="button" className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
 
@@ -60,5 +76,6 @@ export default function Header() {
         </div>
       </nav>
     </header>
+    </>
   );
 }
