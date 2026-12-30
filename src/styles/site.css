@@ -37,16 +37,8 @@ button{cursor:pointer;background:none;border:0}
 .more svg{width:18px;height:18px;transition:transform .25s var(--ease)}
 .more:hover svg{transform:translateX(5px)}
 
-/* numbers shown above the header on every page */
-.phonebar{background:var(--ink);color:#fff;font-size:.9rem;font-weight:600}
-.phonebar .wrap{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 22px;padding-top:7px;padding-bottom:7px}
-.phonebar span{color:var(--gold-2)}
-.phonebar a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.phonebar a:hover{color:var(--gold-2)}
-.phonebar svg{width:14px;height:14px;color:var(--gold-2)}
 .callwrap .drop{left:auto;right:0;width:220px;transform:translateY(8px)}
 .callwrap:hover .drop,.callwrap:focus-within .drop{transform:none}
-@media(max-width:720px){.phonebar .wrap{justify-content:center;gap:2px 16px;font-size:.84rem}.phonebar span{display:none}}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:40;background:rgba(250,249,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}

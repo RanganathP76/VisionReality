@@ -26,15 +26,6 @@ export default function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
   return (
-    <>
-    {PHONES.length > 0 && (
-      <div className="phonebar">
-        <div className="wrap">
-          <span>Call us</span>
-          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Phone />{p.label}</a>)}
-        </div>
-      </div>
-    )}
     <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap hdr-in">
         <Link to="/" className="logo">Vision<span>Reality</span></Link>
@@ -76,6 +67,5 @@ export default function Header() {
         </div>
       </nav>
     </header>
-    </>
   );
 }
