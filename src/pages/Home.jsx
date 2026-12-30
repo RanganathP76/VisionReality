@@ -113,17 +113,6 @@ export default function Home() {
         <More to="/projects">Read about each project</More>
       </Band>
 
-      <Band>
-        <Reveal className="founder">
-          <div className="mono" aria-hidden="true">RP</div>
-          <div>
-            <h2>Founded by Ranganath P</h2>
-            <p style={{ margin: "12px 0 16px", maxWidth: 640 }}>Ranganath P started Vision Reality in 2025 to build software products and give businesses one dependable technology team.</p>
-            <More to="/about">About Vision Reality</More>
-          </div>
-        </Reveal>
-      </Band>
-
       <Cta title="Tell us what you need" text="An ERP demo, a new website or help with social media." label="Contact us" />
     </>
   );

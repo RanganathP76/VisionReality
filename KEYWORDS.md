@@ -14,5 +14,5 @@
 | `/services/custom-software-development` | Custom Software Development Company in Bangalore - Vision Reality | custom software development Bangalore, software company Karnataka, ERP development, CRM development, mobile app development Bangalore |
 | `/services/website-development` | Website Development Company in Bangalore - E-commerce & More - Vision Reality | website development Bangalore, website design company Karnataka, ecommerce website development, school website design, hospital website design |
 | `/services/social-media-management` | Social Media Management in Bangalore: Script to Posting - Vision Reality | social media management Bangalore, social media marketing agency Karnataka, reel shooting and editing, Instagram management, content creation agency |
-| `/about` | About Vision Reality - Founded by Ranganath P in Bengaluru | Ranganath P, Ranganath P Vision Reality, Vision Reality founder |
+| `/about` | About Vision Reality - IT Company in Bengaluru | About Vision Reality, Vision Reality Bengaluru, IT product and service company Bangalore |
 | `/contact` | Contact Vision Reality - Book an ERP Demo | ERP demo Bangalore, Vision Reality contact |

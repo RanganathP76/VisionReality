@@ -22,16 +22,6 @@ export default function About() {
     <>
       <Hero current="About" title="About Vision Reality" text="An IT product and service company in Bengaluru, started in 2025."
         aside={<ul className="hero-list"><li>ERP products</li><li>Software and website development</li><li>Social media management</li><li>Bengaluru, Karnataka</li></ul>} />
-      <Band title="Our founder">
-        <Reveal className="founder">
-          <div className="mono" aria-hidden="true">RP</div>
-          <div>
-            <h3 style={{ fontSize: "1.8rem" }}>Ranganath P</h3>
-            <p className="gold" style={{ fontWeight: 600, margin: "4px 0 14px" }}>Founder, Vision Reality</p>
-            <p style={{ maxWidth: 640, fontSize: "1.12rem" }}>Ranganath P started Vision Reality in 2025 to build software products and give businesses one dependable technology team.</p>
-          </div>
-        </Reveal>
-      </Band>
       <Band tone="cream" title="What we do">
         <Reveal className="trio">{DO.map(([t, d, to, l]) => <div key={t}><h3>{t}</h3><p>{d}</p><More to={to}>{l}</More></div>)}</Reveal>
       </Band>

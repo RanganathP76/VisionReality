@@ -33,7 +33,6 @@ const organization = {
   ...(SITE && { "@id": abs("/#org"), url: abs("/"), logo: abs("/logo512.png") }),
   name: "Vision Reality",
   alternateName: "VisionReality",
-  founder: { "@type": "Person", name: "Ranganath P" },
   foundingDate: "2025-03",
   telephone: "+917483388536",
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
