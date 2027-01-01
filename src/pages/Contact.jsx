@@ -10,7 +10,7 @@ const SCRIPT_URL =
 const OPTIONS = [
   ["Products", ERPS.map((e) => e.short)],
   ["The Complete Package", ["Digitalized Business (Complete Management)"]],
-  ["Development", ["Custom Software Development", "Website Development", "Custom Software / App Development", "Website / E-Commerce Build", "Vision Reality Ready-Made Products"]],
+  ["Development", ["Custom Software Development", "Website Development", "Custom Software / App Development", "Website / E-Commerce Build", "Anjivan Ready-Made Products"]],
   ["Marketing & Growth", ["Digital Marketing & Meta/Google Ads", "SEO & Google Presence", "Social Media Management"]],
   ["Technical Support", ["Business Automation & Integrations", "Website & Software Maintenance"]],
 ];
@@ -81,7 +81,7 @@ export default function Contact() {
               </select>
             </label>
             <label className="full">Project Details<textarea name="message" rows="5" placeholder="Tell us about your institution or business and what you need" required /></label>
-            <div className="full"><button type="submit" className="btn btn-gold" disabled={isSubmitting}>{isSubmitting ? "Sending message..." : <>Send message<Send /></>}</button></div>
+            <div className="full"><button type="submit" className="btn btn-accent" disabled={isSubmitting}>{isSubmitting ? "Sending message..." : <>Send message<Send /></>}</button></div>
           </form>
         </div>
       </Band>

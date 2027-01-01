@@ -31,8 +31,8 @@ const abs = (p) => SITE + p;
 const organization = {
   "@type": "Organization",
   ...(SITE && { "@id": abs("/#org"), url: abs("/"), logo: abs("/logo512.png") }),
-  name: "Vision Reality",
-  alternateName: "VisionReality",
+  name: "Anjivan",
+  alternateName: "Anjivan",
   foundingDate: "2025-03",
   telephone: "+917483388536",
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
@@ -46,10 +46,10 @@ const organization = {
 
 function schema(route) {
   const graph = [organization];
-  if (route === "/" && SITE) graph.push({ "@type": "WebSite", name: "Vision Reality", url: abs("/") });
+  if (route === "/" && SITE) graph.push({ "@type": "WebSite", name: "Anjivan", url: abs("/") });
   const erp = ERPS.find((e) => `/${e.slug}` === route);
   if (route === "/projects") {
-    graph.push({ "@type": "ItemList", itemListElement: PROJECTS.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "CreativeWork", name: x.name, description: x.summary, creator: { "@type": "Organization", name: "Vision Reality" } } })) });
+    graph.push({ "@type": "ItemList", itemListElement: PROJECTS.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "CreativeWork", name: x.name, description: x.summary, creator: { "@type": "Organization", name: "Anjivan" } } })) });
   }
   const app = erp;
   if (app) {
@@ -60,7 +60,7 @@ function schema(route) {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       featureList: erp.groups.flatMap(([, list]) => list),
-      publisher: { "@type": "Organization", name: "Vision Reality" },
+      publisher: { "@type": "Organization", name: "Anjivan" },
     });
   }
   if (SITE && route !== "/") {
@@ -87,11 +87,11 @@ function page(route, { title, description, keywords }) {
     SITE_CONFIG.googleVerification && `<meta name="google-site-verification" content="${esc(SITE_CONFIG.googleVerification)}"/>`,
     SITE && `<link rel="canonical" href="${abs(route)}"/>`,
     `<meta property="og:type" content="website"/>`,
-    `<meta property="og:site_name" content="Vision Reality"/>`,
+    `<meta property="og:site_name" content="Anjivan"/>`,
     `<meta property="og:title" content="${esc(title)}"/>`,
     `<meta property="og:description" content="${esc(description)}"/>`,
     SITE && `<meta property="og:url" content="${abs(route)}"/>`,
-    SITE && `<meta property="og:image" content="${abs("/visionreality-preview.png")}"/>`,
+    SITE && `<meta property="og:image" content="${abs("/anjivan-preview.png")}"/>`,
     `<meta name="twitter:card" content="summary_large_image"/>`,
     `<script type="application/ld+json">${schema(route)}</script>`,
   ].filter(Boolean).join("");

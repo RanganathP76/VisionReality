@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X, Phone } from "lucide-react";
 import { ERPS } from "../data/erps";
 import { SERVICE_PAGES } from "../data/services";
 import { PHONES } from "../data/contact";
+import Logo from "./Logo";
 
 const MENUS = {
   "/products": ERPS.map((e) => [`/${e.slug}`, e.short, `${e.groups.length} modules`]),
@@ -28,7 +29,7 @@ export default function Header() {
   return (
     <header className={`hdr ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap hdr-in">
-        <Link to="/" className="logo">Vision<span>Reality</span></Link>
+        <Logo />
         <nav className="nav" aria-label="Main">
           {NAV.map(([to, label]) => (
             <div key={to} className="nav-item" onMouseEnter={() => setShut(false)} onFocus={() => setShut(false)}>
@@ -45,7 +46,7 @@ export default function Header() {
         </nav>
         {PHONES.length > 0 && (
           <div className="nav-item callwrap">
-            <button type="button" className="btn btn-gold call"><Phone />Call us<ChevronDown /></button>
+            <button type="button" className="btn btn-accent call"><Phone />Call us<ChevronDown /></button>
             <div className="drop">
               {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><strong>{p.label}</strong></a>)}
             </div>
@@ -63,7 +64,7 @@ export default function Header() {
           </details>
         ) : <Link key={to} to={to}>{label}</Link>)}
         <div className="btns">
-          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="btn btn-gold"><Phone />{p.label}</a>)}
+          {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="btn btn-accent"><Phone />{p.label}</a>)}
         </div>
       </nav>
     </header>

@@ -169,5 +169,5 @@ export const PROJECTS = LIST.map((p) => ({ ...p, ...site.projects[p.slug] }));
 
 export const ownership = (p) =>
   p.maintainedByUs
-    ? "Delivered to the client. Hosted and maintained by Vision Reality."
+    ? "Delivered to the client. Hosted and maintained by Anjivan."
     : "Built and delivered to the client. Owned and run by the client.";

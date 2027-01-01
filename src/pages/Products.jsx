@@ -13,7 +13,7 @@ const INCLUDED = [
 export default function Products() {
   return (
     <>
-      <Hero current="Products" title="Vision Reality ERP software" text="Cloud ERP products for schools, colleges, hospitals, gyms and salons in Bangalore and Karnataka."
+      <Hero current="Products" title="Anjivan ERP software" text="Cloud ERP products for schools, colleges, hospitals, gyms and salons in Bangalore and Karnataka."
         aside={<ul className="hero-list">{ERPS.map((e) => <li key={e.slug}><a href={`#${e.slug}`}>{e.name}</a></li>)}</ul>} />
 
       <Band>
@@ -24,10 +24,10 @@ export default function Products() {
               <p style={{ margin: "14px 0 20px" }}>{e.summary}</p>
               <Checks items={EXTRAS[e.slug].benefits.map(([t]) => t)} />
               <p style={{ margin: "18px 0 24px" }}>
-                <b className="gold">{e.groups.reduce((n, [, l]) => n + l.length, 0)} features</b> in {e.groups.length} modules, with {addonsFor(e.slug).length} add-ons available.
+                <b className="accent">{e.groups.reduce((n, [, l]) => n + l.length, 0)} features</b> in {e.groups.length} modules, with {addonsFor(e.slug).length} add-ons available.
               </p>
               <div className="btns">
-                <Link to={`/${e.slug}`} className="btn btn-gold">Explore {e.short}</Link>
+                <Link to={`/${e.slug}`} className="btn btn-accent">Explore {e.short}</Link>
                 <Link to={`/contact?interest=${encodeURIComponent(e.short)}`} className="btn btn-line">Book a demo</Link>
               </div>
             </div>
@@ -38,7 +38,7 @@ export default function Products() {
         ))}
       </Band>
 
-      <Band tone="cream" title="With every Vision Reality ERP">
+      <Band tone="cream" title="With every Anjivan ERP">
         <div className="duo">{INCLUDED.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
       </Band>
       <Cta title="Which ERP do you need?" />

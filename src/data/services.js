@@ -3,8 +3,8 @@ export const SERVICE_PAGES = [
     slug: "custom-software-development",
     name: "Custom Software Development",
     h1: "Custom software development company in Bangalore",
-    title: "Custom Software Development Company in Bangalore | Vision Reality",
-    description: "Custom software, ERP, CRM, mobile apps, SaaS and automation built for your business by Vision Reality, Bengaluru.",
+    title: "Custom Software Development Company in Bangalore | Anjivan",
+    description: "Custom software, ERP, CRM, mobile apps, SaaS and automation built for your business by Anjivan, Bengaluru.",
     keywords: ["custom software development Bangalore", "software company Karnataka", "ERP development", "CRM development", "mobile app development Bangalore"],
     summary: "Tell us the problem and we take responsibility for building the product.",
     groups: [
@@ -18,8 +18,8 @@ export const SERVICE_PAGES = [
     slug: "website-development",
     name: "Website Development",
     h1: "Website development company in Bangalore",
-    title: "Website Development Company in Bangalore | E-commerce & More | Vision Reality",
-    description: "Business, e-commerce, school, hospital, portfolio and booking websites designed, built and maintained by Vision Reality, Bengaluru.",
+    title: "Website Development Company in Bangalore | E-commerce & More | Anjivan",
+    description: "Business, e-commerce, school, hospital, portfolio and booking websites designed, built and maintained by Anjivan, Bengaluru.",
     keywords: ["website development Bangalore", "website design company Karnataka", "ecommerce website development", "school website design", "hospital website design"],
     summary: "Every kind of website, designed, built, launched and looked after.",
     groups: [
@@ -33,8 +33,8 @@ export const SERVICE_PAGES = [
     slug: "social-media-management",
     name: "Social Media Management",
     h1: "Social media management agency in Bangalore",
-    title: "Social Media Management in Bangalore: Script to Posting | Vision Reality",
-    description: "Complete social media management: strategy, scripts, shooting, editing, posting, ads and reports, by Vision Reality, Bengaluru.",
+    title: "Social Media Management in Bangalore: Script to Posting | Anjivan",
+    description: "Complete social media management: strategy, scripts, shooting, editing, posting, ads and reports, by Anjivan, Bengaluru.",
     keywords: ["social media management Bangalore", "social media marketing agency Karnataka", "reel shooting and editing", "Instagram management", "content creation agency"],
     summary: "We handle everything, from the first script to the final post and report.",
     groups: [

@@ -8,7 +8,7 @@ export default function Services() {
     <>
       <Hero current="Services" title="Software, websites and social media, done for you" text="Hire us to build and run what your business needs. Choose one service or the complete package."
         aside={<ul className="hero-list">{SERVICE_PAGES.map((s) => <li key={s.slug}><a href={`#${s.slug}`}>{s.name}</a></li>)}</ul>}>
-        <Link to="/contact" className="btn btn-gold">Talk to us</Link>
+        <Link to="/contact" className="btn btn-accent">Talk to us</Link>
       </Hero>
 
       {SERVICE_PAGES.map((s, i) => (
@@ -18,7 +18,7 @@ export default function Services() {
               <h2>{s.name}</h2>
               <p style={{ margin: "14px 0 24px", fontSize: "1.1rem" }}>{s.summary}</p>
               <div className="btns">
-                <Link to={`/services/${s.slug}`} className="btn btn-gold">See everything included</Link>
+                <Link to={`/services/${s.slug}`} className="btn btn-accent">See everything included</Link>
                 <Link to={`/contact?interest=${encodeURIComponent(s.name)}`} className="btn btn-line">Get a quote</Link>
               </div>
             </div>

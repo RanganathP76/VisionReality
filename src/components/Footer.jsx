@@ -3,6 +3,7 @@ import { Instagram, Linkedin, Facebook } from "lucide-react";
 import { ERPS } from "../data/erps";
 import { SERVICE_PAGES } from "../data/services";
 import { EMAIL, PHONES } from "../data/contact";
+import Logo from "./Logo";
 
 const SOCIAL = [
   ["Instagram", "https://www.instagram.com/vision_reality_4_u/", Instagram],
@@ -16,7 +17,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <Link to="/" className="logo">Vision<span>Reality</span></Link>
+            <Logo />
             <p style={{ marginTop: 12 }}>ERP software, custom development and social media services from Bengaluru, Karnataka.</p>
             <ul style={{ marginTop: 16 }}>
               {PHONES.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`}>{p.label}</a></li>)}
@@ -34,7 +35,7 @@ export default function Footer() {
             <li><Link to="/contact">Contact</Link></li>
           </ul></div>
         </div>
-        <div className="ftr-end"><span>© {new Date().getFullYear()} Vision Reality. All rights reserved.</span><span>Bengaluru, Karnataka, India</span></div>
+        <div className="ftr-end"><span>© {new Date().getFullYear()} Anjivan. All rights reserved.</span><span>Bengaluru, Karnataka, India</span></div>
       </div>
     </footer>
   );

@@ -48,8 +48,8 @@ export default function ErpPage({ erp }) {
     <>
       <Hero trail={[["Products", "/products"]]} current={erp.name} title={erp.h1} text={erp.summary}
         aside={<ul className="hero-list">{erp.roles.map(([r]) => <li key={r}>{r}</li>)}</ul>}>
-        <Link to={demo} className="btn btn-gold">Book a free demo</Link>
-        <a href="#features" className="btn btn-ghost">See all {count} features</a>
+        <Link to={demo} className="btn btn-accent">Book a free demo</Link>
+        <a href="#features" className="btn btn-line">See all {count} features</a>
       </Hero>
 
       <nav className="subnav" aria-label="On this page">

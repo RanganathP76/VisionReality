@@ -15,8 +15,8 @@ export default function Detail({ item }) {
     <>
       <Hero trail={[["Services", "/services"]]} current={item.name} title={item.h1} text={item.summary}
         aside={<ul className="hero-list">{item.groups.map(([g]) => <li key={g}>{g}</li>)}</ul>}>
-        <Link to={contact} className="btn btn-gold">Get a quote</Link>
-        <Link to="/services" className="btn btn-ghost">All services</Link>
+        <Link to={contact} className="btn btn-accent">Get a quote</Link>
+        <Link to="/services" className="btn btn-line">All services</Link>
       </Hero>
       <Band title="Everything included">
         <div className="rows">

@@ -82,7 +82,7 @@ export function Cta({ title, text, to = "/contact", label = "Book a free demo" }
       <Reveal className="wrap">
         <div><h2>{title}</h2>{text && <p>{text}</p>}</div>
         <div className="btns">
-          <Link to={to} className="btn btn-gold">{label}</Link>
+          <Link to={to} className="btn btn-accent">{label}</Link>
           {PHONES.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="btn btn-ghost"><Phone />{p.label}</a>)}
         </div>
       </Reveal>

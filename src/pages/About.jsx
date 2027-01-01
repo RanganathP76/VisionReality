@@ -20,7 +20,7 @@ const PROCESS = [
 export default function About() {
   return (
     <>
-      <Hero current="About" title="About Vision Reality" text="An IT product and service company in Bengaluru, started in 2025."
+      <Hero current="About" title="About Anjivan" text="An IT product and service company in Bengaluru, started in 2025."
         aside={<ul className="hero-list"><li>ERP products</li><li>Software and website development</li><li>Social media management</li><li>Bengaluru, Karnataka</li></ul>} />
       <Band tone="cream" title="What we do">
         <Reveal className="trio">{DO.map(([t, d, to, l]) => <div key={t}><h3>{t}</h3><p>{d}</p><More to={to}>{l}</More></div>)}</Reveal>

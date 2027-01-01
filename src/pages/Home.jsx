@@ -30,7 +30,7 @@ function Explorer() {
   return (
     <div className="explorer">
       <div className="explorer-list">
-        {ERPS.map((e, i) => <button key={e.slug} type="button" className={i === on ? "on" : ""} aria-pressed={i === on} onClick={() => setOn(i)}>{e.name.replace("Vision Reality ", "")}</button>)}
+        {ERPS.map((e, i) => <button key={e.slug} type="button" className={i === on ? "on" : ""} aria-pressed={i === on} onClick={() => setOn(i)}>{e.name.replace("Anjivan ", "")}</button>)}
       </div>
       {ERPS.map((e, i) => (
         <article key={e.slug} className="panel" hidden={i !== on}>
@@ -39,7 +39,7 @@ function Explorer() {
           <ul className="chips">{e.groups.map(([g]) => <li key={g}>{g}</li>)}</ul>
           <h4 style={{ margin: "24px 0 12px" }}>Who uses it</h4>
           <Checks items={e.roles.map(([r]) => r)} />
-          <p style={{ marginTop: 24 }}><Link to={`/${e.slug}`} className="btn btn-gold">Explore {e.short}</Link></p>
+          <p style={{ marginTop: 24 }}><Link to={`/${e.slug}`} className="btn btn-accent">Explore {e.short}</Link></p>
         </article>
       ))}
     </div>
@@ -55,8 +55,8 @@ export default function Home() {
             <h1>ERP software and digital services for growing institutions and businesses</h1>
             <p className="lead">We develop ERP products for schools, colleges, hospitals, gyms and salons, and we build websites, custom software and social media presence for clients.</p>
             <div className="btns">
-              <Link to="/products" className="btn btn-gold">See our products</Link>
-              <Link to="/services" className="btn btn-ghost">Explore services</Link>
+              <Link to="/products" className="btn btn-accent">See our products</Link>
+              <Link to="/services" className="btn btn-line">Explore services</Link>
             </div>
           </div>
           <ErpConsole />
@@ -73,7 +73,7 @@ export default function Home() {
         </Reveal>
       </Band>
 
-      <Band tone="cream" title="ERP software developed by Vision Reality" text="Five cloud products, each built around the daily work of one kind of institution or business. Choose one to see what is inside.">
+      <Band tone="cream" title="ERP software developed by Anjivan" text="Five cloud products, each built around the daily work of one kind of institution or business. Choose one to see what is inside.">
         <Explorer />
       </Band>
 
