@@ -2,34 +2,28 @@
   "siteUrl": "https://vision-reality-4u.vercel.app",
   "googleVerification": "",
   "phones": [
-    "+91 74833 88536",
-    "+91 90190 04563",
-    "+91 70222 20816"
+    "+91 74833 88536"
   ],
   "projects": {
     "cuztory": {
       "liveUrl": "https://cuztory.in/",
-      "screenshots": [
-        "/images/ecommerce.jpg"
-      ]
+      "screenshots": [ "/images/ecommerce.jpg" ]
     },
     "nutri-uta": {
-      "liveUrl": "",
+      "liveUrl": "https://nutri-uta.vercel.app/",
       "screenshots": []
     },
     "ats-resume-intelligence": {
-      "liveUrl": "",
+      "liveUrl": "https://ats-resume-intelligence.vercel.app/",
       "screenshots": []
     },
     "surprise4u": {
-      "liveUrl": "",
+      "liveUrl": "https://digitalgift1.vercel.app",
       "screenshots": []
     },
     "kalki-motors": {
       "liveUrl": "https://kalki-motors.vercel.app/",
-      "screenshots": [
-        "/images/kalki-motors.jpg"
-      ]
+      "screenshots": [ "/images/kalki-motors.jpg" ]
     }
   }
 }
