@@ -98,7 +98,7 @@ button{cursor:pointer;background:none;border:0}
 .hero-list li{padding:7px 0;color:var(--white);font-weight:500}
 .hero-list a:hover{color:var(--gold-2)}
 
-/* console: the live view of the five ERPs */
+/* console: the live view of the products */
 .console{background:var(--cream);border-radius:18px;color:var(--body);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden;min-width:0}
 .tabs{display:flex;gap:4px;padding:10px;background:var(--white);border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{flex:1 0 auto;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.9rem;white-space:nowrap;transition:.25s}
@@ -165,7 +165,7 @@ button{cursor:pointer;background:none;border:0}
 .flow li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--white);font-family:Sora,sans-serif;font-weight:600;margin-bottom:18px;position:relative;border:2px solid var(--gold)}
 .flow p{margin-top:6px;font-size:.96rem}
 
-/* sticky section menu on ERP pages */
+/* sticky section menu on long pages */
 .subnav{position:sticky;top:72px;z-index:30;background:var(--white);border-bottom:1px solid var(--line)}
 .subnav .wrap{display:flex;gap:4px;overflow-x:auto}
 .subnav a{padding:14px 14px;font-weight:600;font-size:.93rem;white-space:nowrap;border-bottom:3px solid transparent;transition:.2s}
@@ -281,3 +281,7 @@ button{cursor:pointer;background:none;border:0}
  *,*:before,*:after{animation:none!important;transition:none!important}
  .marquee{white-space:normal}
 }
+
+.founder{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.mono{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold-2);font-family:Sora,sans-serif;font-size:3rem;font-weight:700;border:4px solid var(--gold)}
+@media(max-width:720px){.founder{grid-template-columns:minmax(0,1fr);justify-items:start}}

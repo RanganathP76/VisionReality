@@ -4,29 +4,49 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/portfolio",
-      "destination": "/projects",
+      "source": "/projects",
+      "destination": "/products",
       "permanent": true
     },
     {
       "source": "/projects/:slug",
-      "destination": "/projects",
+      "destination": "/products",
       "permanent": true
     },
     {
-      "source": "/products/nutri-uta",
-      "destination": "/projects",
+      "source": "/portfolio",
+      "destination": "/products",
       "permanent": true
     },
     {
-      "source": "/products/surprise4u",
-      "destination": "/projects",
+      "source": "/products/:slug",
+      "destination": "/products",
       "permanent": true
     },
     {
-      "source": "/products/ats-resume-intelligence",
-      "destination": "/projects",
-      "permanent": true
+      "source": "/school-erp",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/college-erp",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/hospital-erp",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/gym-erp",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/salon-erp",
+      "destination": "/products",
+      "permanent": false
     }
   ]
 }

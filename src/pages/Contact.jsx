@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { EMAIL, PHONES } from "../data/contact";
 import { Hero, Band, Flow, Faqs } from "../components/ui";
-import { ERPS } from "../data/erps";
+import { PROJECTS } from "../data/projects";
 
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwh6Uz30QupjxHM7wkYRIHcffvnH-unG9BYz5GyftXW-9ToGY0S7cEDRGjPZ4Bu94qk/exec";
 
 const OPTIONS = [
-  ["Products", ERPS.map((e) => e.short)],
+  ["Products", PROJECTS.map((p) => p.name)],
   ["The Complete Package", ["Digitalized Business (Complete Management)"]],
   ["Development", ["Custom Software Development", "Website Development", "Custom Software / App Development", "Website / E-Commerce Build", "Vision Reality Ready-Made Products"]],
   ["Marketing & Growth", ["Digital Marketing & Meta/Google Ads", "SEO & Google Presence", "Social Media Management"]],
@@ -17,12 +17,12 @@ const OPTIONS = [
 const NEXT = [
   ["You send a message", "Tell us what you are looking for."],
   ["We get in touch", "Our team contacts you to understand your need."],
-  ["Demo or discussion", "We show the ERP or talk through your project."],
+  ["Discussion", "We talk through your project or question."],
   ["Clear proposal", "You get the scope and price before anything starts."],
 ];
 const FAQ = [
-  ["How do I book an ERP demo?", "Choose the ERP in the form and send your details, or call us."],
-  ["Is the demo free?", "Yes, the ERP demo is free."],
+  ["How do I reach you?", "Send the form or call any of our numbers."],
+  ["What can you build?", "Websites, e-commerce stores, web and mobile apps, and custom software."],
   ["Where are you based?", "We are based in Bengaluru, Karnataka."],
 ];
 
@@ -80,7 +80,7 @@ export default function Contact() {
                 {OPTIONS.map(([group, list]) => <optgroup key={group} label={group}>{list.map((o) => <option key={o} value={o}>{o}</option>)}</optgroup>)}
               </select>
             </label>
-            <label className="full">Project Details<textarea name="message" rows="5" placeholder="Tell us about your institution or business and what you need" required /></label>
+            <label className="full">Project Details<textarea name="message" rows="5" placeholder="Tell us about your business and what you need" required /></label>
             <div className="full"><button type="submit" className="btn btn-gold" disabled={isSubmitting}>{isSubmitting ? "Sending message..." : <>Send message<Send /></>}</button></div>
           </form>
         </div>

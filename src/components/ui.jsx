@@ -76,7 +76,7 @@ export function Faqs({ items }) {
   return <div className="faqs">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>;
 }
 
-export function Cta({ title, text, to = "/contact", label = "Book a free demo" }) {
+export function Cta({ title, text, to = "/contact", label = "Get in touch" }) {
   return (
     <section className="cta">
       <Reveal className="wrap">

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, Phone } from "lucide-react";
-import { ERPS } from "../data/erps";
+import { PROJECTS } from "../data/projects";
 import { SERVICE_PAGES } from "../data/services";
 import { PHONES } from "../data/contact";
 
 const MENUS = {
-  "/products": ERPS.map((e) => [`/${e.slug}`, e.short, `${e.groups.length} modules`]),
+  "/products": PROJECTS.map((p) => [`/products#${p.slug}`, p.name, p.kind]),
   "/services": SERVICE_PAGES.map((s) => [`/services/${s.slug}`, s.name, s.groups.map(([g]) => g).slice(0, 3).join(", ")]),
 };
-const NAV = [["/", "Home"], ["/products", "Products"], ["/services", "Services"], ["/projects", "Client Projects"], ["/about", "About"], ["/contact", "Contact"]];
+const NAV = [["/", "Home"], ["/products", "Products"], ["/services", "Services"], ["/about", "About"], ["/contact", "Contact"]];
 
 export default function Header() {
   const { pathname } = useLocation();

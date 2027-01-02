@@ -9,29 +9,24 @@
   "projects": {
     "cuztory": {
       "liveUrl": "https://cuztory.in/",
-      "maintainedByUs": false,
       "screenshots": [
         "/images/ecommerce.jpg"
       ]
     },
     "nutri-uta": {
       "liveUrl": "",
-      "maintainedByUs": false,
       "screenshots": []
     },
     "ats-resume-intelligence": {
       "liveUrl": "",
-      "maintainedByUs": false,
       "screenshots": []
     },
     "surprise4u": {
       "liveUrl": "",
-      "maintainedByUs": false,
       "screenshots": []
     },
     "kalki-motors": {
       "liveUrl": "https://kalki-motors.vercel.app/",
-      "maintainedByUs": false,
       "screenshots": [
         "/images/kalki-motors.jpg"
       ]

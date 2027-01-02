@@ -20,7 +20,7 @@ esbuild.buildSync({
   logLevel: "warning",
 });
 
-const { render, PAGES, ERPS, PROJECTS, SITE_CONFIG } = require(bundle);
+const { render, PAGES, PROJECTS, SITE_CONFIG } = require(bundle);
 const SITE = SITE_CONFIG.siteUrl.trim().replace(/\/+$/, "");
 if (SITE && !/^https:\/\//.test(SITE)) throw new Error('siteUrl in site.json must start with "https://"');
 
@@ -33,6 +33,7 @@ const organization = {
   ...(SITE && { "@id": abs("/#org"), url: abs("/"), logo: abs("/logo512.png") }),
   name: "Vision Reality",
   alternateName: "VisionReality",
+  founder: { "@type": "Person", name: "Ranganath P" },
   foundingDate: "2025-03",
   telephone: "+917483388536",
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
@@ -47,33 +48,14 @@ const organization = {
 function schema(route) {
   const graph = [organization];
   if (route === "/" && SITE) graph.push({ "@type": "WebSite", name: "Vision Reality", url: abs("/") });
-  const erp = ERPS.find((e) => `/${e.slug}` === route);
-  if (route === "/projects") {
-    graph.push({ "@type": "ItemList", itemListElement: PROJECTS.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "CreativeWork", name: x.name, description: x.summary, creator: { "@type": "Organization", name: "Vision Reality" } } })) });
-  }
-  const app = erp;
-  if (app) {
-    graph.push({
-      "@type": "SoftwareApplication",
-      name: app.name,
-      description: app.description,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      featureList: erp.groups.flatMap(([, list]) => list),
-      publisher: { "@type": "Organization", name: "Vision Reality" },
-    });
+  if (route === "/products") {
+    graph.push({ "@type": "ItemList", itemListElement: PROJECTS.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "SoftwareApplication", name: x.name, description: x.summary, applicationCategory: "WebApplication", operatingSystem: "Web", publisher: { "@type": "Organization", name: "Vision Reality" } } })) });
   }
   if (SITE && route !== "/") {
     const parts = route.split("/").slice(1).map((_, i, all) => "/" + all.slice(0, i + 1).join("/"));
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: ["/", ...parts].map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r === "/" ? "Home" : PAGES[r].title.split(/[:|]/)[0].trim(), item: abs(r) })),
-    });
-  }
-  if (app && app.faqs) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: app.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");

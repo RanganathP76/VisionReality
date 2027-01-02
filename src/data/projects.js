@@ -1,12 +1,12 @@
 import site from "./site.json";
 
-// Delivered client projects. Live links and screenshots are set in site.json.
+// Vision Reality products. Live links and screenshots are set in site.json.
 const LIST = [
   {
     "slug": "cuztory",
     "name": "Cuztory",
     "kind": "E-commerce website",
-    "summary": "A custom online store with an admin panel and automated order processing, built for the client.",
+    "summary": "A custom online store with an admin panel and automated order processing.",
     "features": [
       "Custom e-commerce storefront",
       "Admin panel for products and inventory",
@@ -167,7 +167,3 @@ const LIST = [
 
 export const PROJECTS = LIST.map((p) => ({ ...p, ...site.projects[p.slug] }));
 
-export const ownership = (p) =>
-  p.maintainedByUs
-    ? "Delivered to the client. Hosted and maintained by Vision Reality."
-    : "Built and delivered to the client. Owned and run by the client.";
